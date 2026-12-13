@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WatchOut 手錶行情</title>
+<meta name="claude:search" content="WatchOut demo: a Chinese-language second-hand watch price site for the Hong Kong and Taiwan markets. The front page has a brand and model search with photo cards and a watch news list; each model page shows a scatter plot of asking price against reference month, with hover details for price, production year, condition and accessories. Uses sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1412);--ink:light-dark(#121614,#eef2ef);--mute:light-dark(#5d6762,#9aa6a0);--line:light-dark(#e3e7e4,#26302b);--panel:light-dark(#f4f6f4,#161d1a);--deep:light-dark(#0c4a33,#0a3a28);--onDeep:#f3f7f4;--hk:light-dark(#c8321f,#ff6a55);--tw:light-dark(#1f5fbf,#6ea4ff);--acc:var(--hk)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-m=tw]{--acc:var(--tw)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0;font-weight:900}h2{font-size:clamp(24px,3.6vw,34px)}
+a{color:inherit}.w{max-width:1240px;margin:0 auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button{font:inherit;color:inherit;cursor:pointer}:is(button,select,input,a,[tabindex]):focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.note{font-size:13px;color:var(--mute)}[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:var(--onDeep);position:sticky;top:0;z-index:5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding-block:12px}
+.logo{font-weight:900;font-size:24px;text-decoration:none}.logo span{opacity:.7;font-weight:500;font-size:14px;margin-left:8px}
+.tg{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mkt{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px}
+.mkt button{border:0;background:none;color:var(--onDeep);padding:8px 18px;border-radius:999px;min-height:44px;font-weight:700}
+.mkt button[aria-pressed=true]{background:var(--onDeep);color:#0c4a33}
+</style>
+<header>
+  <div class="w bar">
+    <a class="logo" href="#home">WatchOut<span>二手錶行情 · 港台</span></a>
+    <div class="tg">
+      <div class="mkt" role="group" aria-label="市場"><button id="m-hk" aria-pressed="true">香港</button><button id="m-tw" aria-pressed="false">台灣</button></div>
+      <div class="mkt" role="group" aria-label="顯示貨幣"><button id="c-HKD" aria-pressed="true">HKD</button><button id="c-TWD" aria-pressed="false">TWD</button></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--deep);color:var(--onDeep);padding-block:36px 44px}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero p{opacity:.85;margin:10px 0 22px;max-width:60ch}
+.sbox{position:relative;max-width:760px}
+.sbox input{width:100%;font-size:18px;padding:16px 18px;min-height:58px;border-radius:12px;border:0;background:#fff;color:#121614}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--bg);color:var(--ink);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.25);overflow:hidden;z-index:4}
+.sug button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 14px;min-height:52px;border-bottom:1px solid var(--line)}
+.sug button:hover,.sug button.on{background:var(--panel)}
+.sug svg{width:36px;height:36px;flex:none}.sug small{color:var(--mute);display:block;font-size:13px}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brands button{border:1px solid rgba(255,255,255,.35);background:none;color:var(--onDeep);border-radius:999px;padding:8px 16px;min-height:44px}
+.brands button[aria-pressed=true]{background:var(--onDeep);color:#0c4a33;border-color:var(--onDeep)}
+</style>
+<main id="home">
+<section class="hero">
+  <div class="w">
+    <h1>搜尋型號，看真實二手叫價</h1>
+    <p>匯集 24 個 Facebook 錶友群組的放售帖，自動分開香港和台灣市場、統一貨幣、剔除重覆帖文。</p>
+    <div class="sbox">
+      <input id="q" type="search" placeholder="輸入品牌、型號或編號，例如 Rolex、Daytona、126610LN" autocomplete="off" aria-label="搜尋品牌或型號" aria-controls="sug">
+      <div class="sug" id="sug" hidden></div>
+    </div>
+    <div class="brands" id="brands" role="group" aria-label="品牌"></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-block:28px 8px}
+.card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.ph{position:relative;background:var(--panel);aspect-ratio:4/3;display:grid;place-items:center}
+.ph svg{width:52%;height:auto}
+.ph span{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mute)}
+.ph img{width:100%;height:100%;object-fit:cover}.sug img{width:36px;height:36px;object-fit:cover;border-radius:6px;flex:none}
+.cb{padding:12px 14px 14px}.cb .b{font-size:13px;color:var(--mute)}.cb h3{margin:2px 0 8px;font-size:18px;line-height:1.25}
+.cb .pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.cb .pr b{font-size:20px;font-weight:900}.up{color:var(--hk)}.dn{color:#178a52}
+.empty{padding:28px 0;color:var(--mute)}
+.ghd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;padding-top:32px}
+</style>
+<section class="w">
+  <div class="ghd"><h2 id="ghd">熱門型號</h2><span class="note" id="mode"></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>找不到符合的型號。試試品牌名稱或型號編號。</p>
+</section>
+
+<style>
+.news{padding-block:40px 20px}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;margin-top:14px}
+.nl a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:14px 0}
+.nl a:hover h3{color:var(--acc)}
+.nl h3{margin:0 0 4px;font-size:17px;line-height:1.35}.nl p{margin:0;font-size:14px;color:var(--mute)}
+.nl .src{font-size:12.5px;color:var(--mute);margin-top:6px}
+</style>
+<section class="w news">
+  <h2>錶壇新聞</h2>
+  <div class="nl" id="news"></div>
+</section>
+</main>
+
+<style>
+.mp{padding-block:22px 10px}
+.back{display:inline-block;text-decoration:none;color:var(--mute);padding:10px 0;min-height:44px}
+.mh{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center}
+.mh .ph{border-radius:14px;aspect-ratio:1}
+.mh h1{font-size:clamp(28px,4.4vw,46px)}.mh .sub{color:var(--mute);margin-top:8px}
+@media(max-width:560px){.mh{grid-template-columns:96px minmax(0,1fr);gap:14px}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:20px 0 16px}
+.kpis div{background:var(--bg);padding:14px 16px}.kpis b{display:block;font-size:clamp(20px,2.8vw,28px);font-weight:900;line-height:1.1;margin-top:4px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips .lab{color:var(--mute);margin-right:2px;width:2.6em}
+.chips select{margin-left:auto}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:980px){.plots{grid-template-columns:minmax(0,1fr)}}
+.pw{background:var(--panel);border-radius:14px;padding:14px 12px 8px}
+.pw .ph2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;padding:0 4px 6px}.pw h3{margin:0;font-size:20px}
+.plot{position:relative;height:min(58vh,460px);min-height:340px}.plot p{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);margin:0}
+.leg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute)}
+.grad{display:flex;align-items:center;gap:8px}.grad i{display:block;width:150px;height:10px;border-radius:5px}
+.ret{display:inline-block;height:18px;border-left:2px dashed var(--ink);vertical-align:middle;margin-right:6px}
+</style>
+<main id="model" hidden>
+<section class="w mp">
+  <a class="back" href="#home">← 返回搜尋</a>
+  <div class="mh"><div class="ph" id="mph"></div><div><h1 id="mt"></h1><div class="sub" id="ms"></div></div></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="chips" id="fCond"></div>
+  <div class="chips" id="fAcc"></div>
+  <div class="plots">
+    <div class="pw"><div class="ph2"><h3>全新</h3><span class="note" id="n0"></span></div><div class="plot"><canvas id="cv0" aria-label="全新叫價散佈圖"></canvas></div></div>
+    <div class="pw"><div class="ph2"><h3>二手</h3><span class="note" id="n1"></span></div><div class="plot"><canvas id="cv1" aria-label="二手叫價散佈圖"></canvas></div></div>
+  </div>
+  <div class="leg">
+    <span class="grad">製造年份 <span id="y0"></span><i id="gbar"></i><span id="y1"></span></span>
+    <span><span class="ret"></span>公價</span>
+    <span class="note" id="credit"></span>
+  </div>
+</section>
+
+<style>
+.lst{padding-block:36px 40px}
+.lst .hd{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;background:var(--panel);margin:1px 2px 1px 0;white-space:nowrap}
+.tag.fx{background:var(--acc);color:#fff}
+.more{margin-top:12px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 16px;min-height:44px}
+</style>
+<section class="w lst">
+  <div class="hd"><h2>叫價記錄</h2><span class="note" id="lcount"></span></div>
+  <table class="stack"><thead><tr><th>參考月份</th><th>製造年份</th><th>狀態</th><th>配件</th><th class="n">公價</th><th class="n">叫價</th><th>備註</th></tr></thead><tbody id="tb"></tbody></table>
+  <button class="more" id="more">顯示更多</button>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
