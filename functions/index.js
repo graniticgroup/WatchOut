@@ -4,12 +4,13 @@
 //   body { listings: [...], news: [...] }   (format in MUSE_PROMPT.md)
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
-const admin = require('firebase-admin');
+const { initializeApp } = require('firebase-admin/app');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const P = require('./lib/parse');
 const { findPhoto } = require('./lib/photo');
 
-admin.initializeApp();
-const db = admin.firestore();
+initializeApp();
+const db = getFirestore();
 const INGEST_KEY = defineSecret('INGEST_KEY');
 
 // ---------- exchange rate (1 HKD → TWD), cached per month ----------
@@ -26,7 +27,7 @@ async function fxFor(month) {
     if (j && j.rates && j.rates.TWD) rate = j.rates.TWD;
   } catch (e) { console.warn('fx fetch failed, using 4.1', e.message); }
   // Only lock in the rate for the current month; past months keep whatever was stored first.
-  await ref.set({ hkdToTwd: rate, fetchedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  await ref.set({ hkdToTwd: rate, fetchedAt: FieldValue.serverTimestamp() }, { merge: true });
   return (fxCache[month] = rate);
 }
 
@@ -42,7 +43,7 @@ async function ensureModel(id, brand, name, year) {
     return { ...d, ...upd };
   }
   const doc = { brand, name: name || id, ref: id, aliases: [], nameZh: '', retailHKD: 0, retailTWD: 0, yearFrom: year || null, yearTo: year || null,
-    ...((await findPhoto(brand, name, id)) || {}), photoChecked: true, createdAt: admin.firestore.FieldValue.serverTimestamp() };
+    ...((await findPhoto(brand, name, id)) || {}), photoChecked: true, createdAt: FieldValue.serverTimestamp() };
   await ref.set(doc);
   return doc;
 }
@@ -62,7 +63,7 @@ async function refreshStats(id) {
       usedMedian: P.median(recent.filter(d => d.condition !== '全新').map(d => d.priceHKD))
     };
   }
-  await db.doc(`models/${id}`).update({ stats, statsAt: admin.firestore.FieldValue.serverTimestamp() });
+  await db.doc(`models/${id}`).update({ stats, statsAt: FieldValue.serverTimestamp() });
 }
 
 // ---------- one post ----------
@@ -102,7 +103,7 @@ async function ingestListing(x) {
     referenceMonth, postedAt: postedAt.toISOString(),
     authorHash: P.sha(x.authorId || x.authorName || 'unknown'),
     duplicateOf: null,
-    createdAt: admin.firestore.FieldValue.serverTimestamp()
+    createdAt: FieldValue.serverTimestamp()
   };
 
   // Re-post check against the same seller's posts for this model.
@@ -115,7 +116,7 @@ async function ingestListing(x) {
   await ref.set(doc);
   // Post text, link and seller details stay in a collection the website cannot read.
   await db.doc(`listingPrivate/${id}`).set({ groupId, postId, url: String(x.postUrl || ''), authorName: String(x.authorName || ''), rawText: text,
-    location: String(x.location || ''), createdAt: admin.firestore.FieldValue.serverTimestamp() });
+    location: String(x.location || ''), createdAt: FieldValue.serverTimestamp() });
   return { ok: true, model, duplicate: !!doc.duplicateOf };
 }
 
@@ -124,7 +125,7 @@ async function ingestNews(n) {
   await db.doc(`news/${P.sha(n.url, 20)}`).set({
     title: String(n.title).slice(0, 200), summary: String(n.summary || '').slice(0, 400),
     sourceName: String(n.sourceName || ''), url: String(n.url), publishedAt: n.publishedAt || new Date().toISOString(),
-    createdAt: admin.firestore.FieldValue.serverTimestamp()
+    createdAt: FieldValue.serverTimestamp()
   }, { merge: true });
   return true;
 }
