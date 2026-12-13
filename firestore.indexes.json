@@ -1,0 +1,9 @@
+{
+  "indexes": [
+    { "collectionGroup": "listings", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "model", "order": "ASCENDING" }, { "fieldPath": "referenceMonth", "order": "ASCENDING" } ] },
+    { "collectionGroup": "listings", "queryScope": "COLLECTION", "fields": [
+      { "fieldPath": "authorHash", "order": "ASCENDING" }, { "fieldPath": "model", "order": "ASCENDING" } ] }
+  ],
+  "fieldOverrides": []
+}
