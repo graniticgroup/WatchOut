@@ -1,0 +1,151 @@
+'use strict';
+// WatchOut backend: one HTTPS endpoint that Muse calls every day.
+//   POST /ingest   header  x-api-key: <INGEST_KEY>
+//   body { listings: [...], news: [...] }   (format in MUSE_PROMPT.md)
+const { onRequest } = require('firebase-functions/v2/https');
+const { defineSecret } = require('firebase-functions/params');
+const admin = require('firebase-admin');
+const P = require('./lib/parse');
+const { findPhoto } = require('./lib/photo');
+
+admin.initializeApp();
+const db = admin.firestore();
+const INGEST_KEY = defineSecret('INGEST_KEY');
+
+// ---------- exchange rate (1 HKD → TWD), cached per month ----------
+const fxCache = {};
+async function fxFor(month) {
+  if (fxCache[month]) return fxCache[month];
+  const ref = db.doc(`fxRates/${month}`);
+  const snap = await ref.get();
+  if (snap.exists) return (fxCache[month] = snap.data().hkdToTwd);
+  let rate = 4.1;
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/HKD');
+    const j = await r.json();
+    if (j && j.rates && j.rates.TWD) rate = j.rates.TWD;
+  } catch (e) { console.warn('fx fetch failed, using 4.1', e.message); }
+  // Only lock in the rate for the current month; past months keep whatever was stored first.
+  await ref.set({ hkdToTwd: rate, fetchedAt: admin.firestore.FieldValue.serverTimestamp() }, { merge: true });
+  return (fxCache[month] = rate);
+}
+
+async function ensureModel(id, brand, name, year) {
+  const ref = db.doc(`models/${id}`);
+  const snap = await ref.get();
+  if (snap.exists) {
+    const d = snap.data(), upd = {};
+    if (year && (!d.yearFrom || year < d.yearFrom)) upd.yearFrom = year;
+    if (year && (!d.yearTo || year > d.yearTo)) upd.yearTo = year;
+    if (!d.photoUrl && !d.photoChecked) Object.assign(upd, (await findPhoto(d.brand, d.name, id)) || {}, { photoChecked: true });
+    if (Object.keys(upd).length) await ref.update(upd);
+    return { ...d, ...upd };
+  }
+  const doc = { brand, name: name || id, ref: id, aliases: [], nameZh: '', retailHKD: 0, retailTWD: 0, yearFrom: year || null, yearTo: year || null,
+    ...((await findPhoto(brand, name, id)) || {}), photoChecked: true, createdAt: admin.firestore.FieldValue.serverTimestamp() };
+  await ref.set(doc);
+  return doc;
+}
+
+// ---------- per-model summary used by the front page cards ----------
+async function refreshStats(id) {
+  const since = P.monthsAgo(2), since12 = P.monthsAgo(11);
+  const snap = await db.collection('listings').where('model', '==', id).where('referenceMonth', '>=', since12).get();
+  const stats = {};
+  for (const mk of ['hk', 'tw']) {
+    const rows = snap.docs.map(d => d.data()).filter(d => d.market === mk && !d.duplicateOf);
+    const recent = rows.filter(d => d.referenceMonth >= since);
+    stats[mk] = {
+      n: rows.length,
+      median: P.median(recent.map(d => d.priceHKD)),
+      newMedian: P.median(recent.filter(d => d.condition === '全新').map(d => d.priceHKD)),
+      usedMedian: P.median(recent.filter(d => d.condition !== '全新').map(d => d.priceHKD))
+    };
+  }
+  await db.doc(`models/${id}`).update({ stats, statsAt: admin.firestore.FieldValue.serverTimestamp() });
+}
+
+// ---------- one post ----------
+async function ingestListing(x) {
+  const groupId = String(x.groupId || '').replace(/[^\w.-]/g, '');
+  const postId = String(x.postId || '').replace(/[^\w.-]/g, '');
+  if (!groupId || !postId) return { skip: 'missing groupId/postId' };
+  const id = `${groupId}_${postId}`;
+  const ref = db.doc(`listings/${id}`);
+  if ((await ref.get()).exists) return { skip: 'already stored' };
+
+  const brand = P.normBrand(x.brand), model = P.normRef(x.model);
+  const price = P.parsePrice(x.listingPrice);
+  if (!brand || !model) return { skip: 'no brand/model' };
+  if (!price) return { skip: 'no price' };
+  const postedAt = x.postedAt ? new Date(x.postedAt) : new Date();
+  if (isNaN(postedAt)) return { skip: 'bad postedAt' };
+  const referenceMonth = P.monthOf(postedAt);
+  const year = parseInt(x.productionYear, 10) || null;
+  const text = String(x.text || '').slice(0, 4000);
+
+  const m = await ensureModel(model, brand, x.modelName, year);
+  const fx = await fxFor(referenceMonth);
+  const refHKD = m.retailHKD || (m.stats && (m.stats.hk.median || m.stats.tw.median)) || 0;
+  const cur = P.inferCurrency({ currency: x.currency, currencyEvidence: x.currencyEvidence, text, location: x.location, phone: x.phone, price, refHKD, fx });
+  if (!cur.currency) return { skip: 'currency unknown' };
+
+  const priceHKD = cur.currency === 'HKD' ? price : Math.round(price / fx);
+  const doc = {
+    brand, model, modelName: m.name,
+    productionYear: year,
+    condition: P.normCondition(x.condition, text),
+    accessories: P.normAccessories(x.accessories, text),
+    originalPrice: cur.market === 'hk' ? (m.retailHKD || P.parsePrice(x.originalPrice) || null) : (m.retailTWD || P.parsePrice(x.originalPrice) || null),
+    listingPrice: price, currency: cur.currency, currencySource: cur.source, market: cur.market,
+    priceHKD, priceTWD: cur.currency === 'TWD' ? price : Math.round(price * fx), fxRate: fx,
+    referenceMonth, postedAt: postedAt.toISOString(),
+    authorHash: P.sha(x.authorId || x.authorName || 'unknown'),
+    duplicateOf: null,
+    createdAt: admin.firestore.FieldValue.serverTimestamp()
+  };
+
+  // Re-post check against the same seller's posts for this model.
+  const same = await db.collection('listings').where('authorHash', '==', doc.authorHash).where('model', '==', model).get();
+  const hit = same.docs.find(d => !d.data().duplicateOf && P.isRepost(doc, d.data()));
+  if (hit) {
+    if (new Date(hit.data().postedAt) <= postedAt) doc.duplicateOf = hit.id;
+    else await hit.ref.update({ duplicateOf: id }); // the new one is older: it becomes the original
+  }
+  await ref.set(doc);
+  // Post text, link and seller details stay in a collection the website cannot read.
+  await db.doc(`listingPrivate/${id}`).set({ groupId, postId, url: String(x.postUrl || ''), authorName: String(x.authorName || ''), rawText: text,
+    location: String(x.location || ''), createdAt: admin.firestore.FieldValue.serverTimestamp() });
+  return { ok: true, model, duplicate: !!doc.duplicateOf };
+}
+
+async function ingestNews(n) {
+  if (!n || !n.url || !n.title) return false;
+  await db.doc(`news/${P.sha(n.url, 20)}`).set({
+    title: String(n.title).slice(0, 200), summary: String(n.summary || '').slice(0, 400),
+    sourceName: String(n.sourceName || ''), url: String(n.url), publishedAt: n.publishedAt || new Date().toISOString(),
+    createdAt: admin.firestore.FieldValue.serverTimestamp()
+  }, { merge: true });
+  return true;
+}
+
+exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeoutSeconds: 300, memory: '512MiB', cors: false }, async (req, res) => {
+  if (req.method === 'GET') return res.json({ ok: true, service: 'WatchOut ingest' });
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });
+  const body = req.body || {};
+  const listings = Array.isArray(body.listings) ? body.listings.slice(0, 500) : [];
+  const news = Array.isArray(body.news) ? body.news.slice(0, 20) : [];
+  const out = { written: 0, duplicates: 0, skipped: [], news: 0 };
+  const touched = new Set();
+  for (const x of listings) {
+    try {
+      const r = await ingestListing(x);
+      if (r.ok) { out.written++; if (r.duplicate) out.duplicates++; touched.add(r.model); }
+      else out.skipped.push({ postId: x.postId, reason: r.skip });
+    } catch (e) { console.error(e); out.skipped.push({ postId: x.postId, reason: 'error: ' + e.message }); }
+  }
+  for (const n of news) if (await ingestNews(n)) out.news++;
+  for (const id of touched) await refreshStats(id);
+  res.json(out);
+});
