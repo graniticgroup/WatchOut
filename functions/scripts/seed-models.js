@@ -3,10 +3,11 @@
 // Run from the functions folder:  node scripts/seed-models.js
 // Needs: gcloud auth application-default login   (or GOOGLE_APPLICATION_CREDENTIALS)
 //        and GCLOUD_PROJECT=<your-project-id>
-const admin = require('firebase-admin');
+const { initializeApp } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
 const { findPhoto } = require('../lib/photo');
-admin.initializeApp({ projectId: process.env.GCLOUD_PROJECT });
-const db = admin.firestore();
+initializeApp({ projectId: process.env.GCLOUD_PROJECT });
+const db = getFirestore();
 
 // Retail (公價) figures are placeholders: check them against each brand's HK and TW price lists and edit in the Firebase console.
 const MODELS = [
