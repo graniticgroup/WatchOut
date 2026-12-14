@@ -68,6 +68,9 @@ async function live() {
     photo: x.photoUrl || '', credit: x.photoCredit || '', license: x.photoLicense || '', page: x.photoPage || '', stats: x.stats || null
   }; }).sort((a, b) => ((b.stats?.hk?.n || 0) + (b.stats?.tw?.n || 0)) - ((a.stats?.hk?.n || 0) + (a.stats?.tw?.n || 0)));
   NEWS = ns.docs.map(d => { const x = d.data(); return { t: x.title, d: x.summary, src: x.sourceName, u: x.url }; });
+  // Official brand photos (public/photos.json) take priority over the free photos stored in Firestore.
+  const OFF = await fetch('photos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  for (const m of MODELS) { const o = OFF[m.id]; if (o && o.url) Object.assign(m, { photo: o.url, credit: (o.brand || m.brand) + ' 官方網站', license: '', page: o.page || '' }); }
 }
 async function loadModel(id) {
   if (loaded.has(id) || !fs) return;
@@ -97,7 +100,7 @@ const retH = m => st.mk === 'hk' ? m.hk : (m.tw ? m.tw / FX : 0);
 const med = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
 const pct = v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%';
 const drawn = m => `<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="34" y="0" width="32" height="40" rx="5" fill="#b9bec3"/><rect x="34" y="100" width="32" height="40" rx="5" fill="#b9bec3"/><circle cx="50" cy="70" r="38" fill="#c9cdd1"/><circle cx="50" cy="70" r="34" fill="#2a2f33"/><circle cx="50" cy="70" r="27" fill="#15181a"/><g stroke="#eee" stroke-linecap="round"><line x1="50" y1="70" x2="50" y2="52" stroke-width="3"/><line x1="50" y1="70" x2="63" y2="76" stroke-width="2.4"/></g><circle cx="50" cy="70" r="2.4" fill="#d8b04a"/></svg>`;
-const pic = m => m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.brand + ' ' + m.name)}" loading="lazy" referrerpolicy="no-referrer" title="${esc('相片：' + m.credit + ' · ' + m.license)}">` : drawn(m);
+const pic = m => m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.brand + ' ' + m.name)}" loading="lazy" referrerpolicy="no-referrer" title="${esc('相片：' + [m.credit, m.license].filter(Boolean).join(' · '))}">` : drawn(m);
 function stats(m) {
   if (LIVE && m.stats) { const s = m.stats[st.mk] || {}; const md = val(s.median || 0), r = val(retH(m)); return { md, prem: md && r ? (md / r - 1) * 100 : null, n: s.n || 0 }; }
   const a = DATA.filter(d => d.m === m.id && d.mk === st.mk && d.mi >= 9).map(d => val(d.hkd)), md = med(a), r = val(retH(m));
@@ -112,8 +115,10 @@ function brands() {
 }
 $('brands').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.brand = b.dataset.b; for (const x of $('brands').children) x.setAttribute('aria-pressed', x === b); grid(); };
 function grid() {
-  const list = MODELS.filter(m => (st.brand === '全部' || m.brand === st.brand) && match(m));
-  $('ghd').textContent = st.q.trim() ? `搜尋結果（${list.length}）` : st.brand === '全部' ? '熱門型號' : st.brand;
+  let list = MODELS.filter(m => (st.brand === '全部' || m.brand === st.brand) && match(m));
+  const top = !st.q.trim() && st.brand === '全部';
+  if (top) list = list.slice(0, 10); // front page: the 10 models with the most listings
+  $('ghd').textContent = st.q.trim() ? `搜尋結果（${list.length}）` : top ? '熱門型號 · 叫價最多的 10 款' : st.brand;
   $('empty').hidden = list.length > 0;
   $('grid').innerHTML = list.map(m => { const x = stats(m); return `<a class="card" href="#m-${slug(m.id)}"><div class="ph">${pic(m)}</div><div class="cb"><div class="b">${esc(m.brand)} ${esc(m.zh)}</div><h3>${esc(m.name)} ${esc(m.id)}</h3><div class="pr"><b>${x.md ? short(x.md) : '—'}</b>${x.prem == null ? '' : `<span class="${x.prem >= 0 ? 'up' : 'dn'}">${pct(x.prem)} 對公價</span>`}</div><div class="note">${st.mk === 'hk' ? '香港' : '台灣'} · 近 3 個月中位叫價 · ${x.n} 個叫價</div></div></a>`; }).join('');
 }
@@ -147,7 +152,7 @@ function model() {
   $('mph').innerHTML = pic(m);
   $('mt').textContent = `${m.brand} ${m.name}`;
   $('ms').textContent = [m.id, [m.zh, m.nick].filter(Boolean).join(' '), `${st.mk === 'hk' ? '香港' : '台灣'}市場`, `${d.length} 個叫價`].filter(Boolean).join(' · ');
-  $('credit').innerHTML = m.photo ? `相片：${m.page ? `<a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.credit)}</a>` : esc(m.credit)}（${esc(m.license)}）` : (LIVE ? '' : '示範數據：全部叫價均為模擬。');
+  $('credit').innerHTML = m.photo ? `相片：${m.page ? `<a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.credit)}</a>` : esc(m.credit)}${m.license ? '（' + esc(m.license) + '）' : ''}` : (LIVE ? '' : '示範數據：全部叫價均為模擬。');
   const ret = val(retH(m)), NEW = d.filter(x => x.ci === 0), USED = d.filter(x => x.ci > 0);
   const k3 = a => { const v = med(a.filter(x => x.mi >= 9).map(x => val(x.hkd))); return v ? [short(v), ret ? pct((v / ret - 1) * 100) : '', v >= ret ? 'up' : 'dn'] : ['—', '', '']; };
   const [a0, p0, c0] = k3(NEW), [a1, p1, c1] = k3(USED);
