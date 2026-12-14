@@ -73,13 +73,26 @@ header{background:var(--deep);color:var(--onDeep);position:sticky;top:0;z-index:
 </section>
 
 <style>
+.news{padding-block:32px 8px}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;margin-top:14px}
+.nl a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:14px 0}
+.nl a:hover h3{color:var(--acc)}
+.nl h3{margin:0 0 4px;font-size:17px;line-height:1.35}.nl p{margin:0;font-size:14px;color:var(--mute)}
+.nl .src{font-size:12.5px;color:var(--mute);margin-top:6px}
+</style>
+<section class="w news">
+  <h2>錶壇新聞</h2>
+  <div class="nl" id="news"></div>
+</section>
+
+<style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-block:28px 8px}
 .card{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.1)}
 .ph{position:relative;background:var(--panel);aspect-ratio:4/3;display:grid;place-items:center}
 .ph svg{width:52%;height:auto}
 .ph span{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mute)}
-.ph img{width:100%;height:100%;object-fit:cover}.sug img{width:36px;height:36px;object-fit:cover;border-radius:6px;flex:none}
+.ph img{width:100%;height:100%;object-fit:contain;background:#fff}.sug img{width:36px;height:36px;object-fit:cover;border-radius:6px;flex:none}
 .cb{padding:12px 14px 14px}.cb .b{font-size:13px;color:var(--mute)}.cb h3{margin:2px 0 8px;font-size:18px;line-height:1.25}
 .cb .pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .cb .pr b{font-size:20px;font-weight:900}.up{color:var(--hk)}.dn{color:#178a52}
@@ -92,18 +105,6 @@ header{background:var(--deep);color:var(--onDeep);position:sticky;top:0;z-index:
   <p class="empty" id="empty" hidden>找不到符合的型號。試試品牌名稱或型號編號。</p>
 </section>
 
-<style>
-.news{padding-block:40px 20px}
-.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;margin-top:14px}
-.nl a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:14px 0}
-.nl a:hover h3{color:var(--acc)}
-.nl h3{margin:0 0 4px;font-size:17px;line-height:1.35}.nl p{margin:0;font-size:14px;color:var(--mute)}
-.nl .src{font-size:12.5px;color:var(--mute);margin-top:6px}
-</style>
-<section class="w news">
-  <h2>錶壇新聞</h2>
-  <div class="nl" id="news"></div>
-</section>
 </main>
 
 <style>
