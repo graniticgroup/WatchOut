@@ -75,7 +75,9 @@ async function ingestListing(x) {
   const ref = db.doc(`listings/${id}`);
   if ((await ref.get()).exists) return { skip: 'already stored' };
 
-  const brand = P.normBrand(x.brand), cr = P.canonRef(x.model), model = cr.ref;
+  const brand = P.normBrand(x.brand), cr = P.canonRef(x.model);
+  const dial = cr.dial || (x.dial ? P.dialFromText(x.dial) || String(x.dial).slice(0, 20) : null) || P.dialFromText(x.text);
+  const model = P.splitByDial(cr.ref, dial);
   const price = P.parsePrice(x.listingPrice);
   if (!brand || !model) return { skip: 'no brand/model' };
   if (!price) return { skip: 'no price' };
@@ -97,7 +99,7 @@ async function ingestListing(x) {
     productionYear: year,
     condition: P.normCondition(x.condition, text),
     accessories: P.normAccessories(x.accessories, text),
-    dial: cr.dial || (x.dial ? String(x.dial).slice(0, 20) : null),
+    dial: dial || null,
     originalPrice: cur.market === 'hk' ? (m.retailHKD || P.parsePrice(x.originalPrice) || null) : (m.retailTWD || P.parsePrice(x.originalPrice) || null),
     listingPrice: price, currency: cur.currency, currencySource: cur.source, market: cur.market,
     priceHKD, priceTWD: cur.currency === 'TWD' ? price : Math.round(price * fx), fxRate: fx,
