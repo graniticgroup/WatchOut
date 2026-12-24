@@ -63,7 +63,7 @@ async function live() {
   ]);
   if (fx.exists()) FX = fx.data().hkdToTwd || FX;
   MODELS = ms.docs.map(d => { const x = d.data(); return {
-    id: d.id, brand: x.brand || '', zh: x.nameZh || '', name: x.name || d.id, nick: (x.aliases || []).join(' / '),
+    id: d.id, brand: x.brand || '', zh: x.nameZh || '', name: x.name && x.name !== d.id ? x.name : '', nick: (x.aliases || []).join(' / '),
     from: x.yearFrom || 2000, to: x.yearTo || new Date().getFullYear(), hk: x.retailHKD || 0, tw: x.retailTWD || 0,
     photo: x.photoUrl || '', credit: x.photoCredit || '', license: x.photoLicense || '', page: x.photoPage || '', stats: x.stats || null
   }; }).sort((a, b) => ((b.stats?.hk?.n || 0) + (b.stats?.tw?.n || 0)) - ((a.stats?.hk?.n || 0) + (a.stats?.tw?.n || 0)));
@@ -120,12 +120,12 @@ function grid() {
   if (top) list = list.slice(0, 10); // front page: the 10 models with the most listings
   $('ghd').textContent = st.q.trim() ? `搜尋結果（${list.length}）` : top ? '熱門型號 · 叫價最多的 10 款' : st.brand;
   $('empty').hidden = list.length > 0;
-  $('grid').innerHTML = list.map(m => { const x = stats(m); return `<a class="card" href="#m-${slug(m.id)}"><div class="ph">${pic(m)}</div><div class="cb"><div class="b">${esc(m.brand)} ${esc(m.zh)}</div><h3>${esc(m.name)} ${esc(m.id)}</h3><div class="pr"><b>${x.md ? short(x.md) : '—'}</b>${x.prem == null ? '' : `<span class="${x.prem >= 0 ? 'up' : 'dn'}">${pct(x.prem)} 對公價</span>`}</div><div class="note">${st.mk === 'hk' ? '香港' : '台灣'} · 近 3 個月中位叫價 · ${x.n} 個叫價</div></div></a>`; }).join('');
+  $('grid').innerHTML = list.map(m => { const x = stats(m); return `<a class="card" href="#m-${slug(m.id)}"><div class="ph">${pic(m)}</div><div class="cb"><div class="b">${esc(m.brand)} ${esc(m.zh)}</div><h3>${esc([m.name, m.id].filter(Boolean).join(' '))}</h3><div class="pr"><b>${x.md ? short(x.md) : '—'}</b>${x.prem == null ? '' : `<span class="${x.prem >= 0 ? 'up' : 'dn'}">${pct(x.prem)} 對公價</span>`}</div><div class="note">${st.mk === 'hk' ? '香港' : '台灣'} · 近 3 個月中位叫價 · ${x.n} 個叫價</div></div></a>`; }).join('');
 }
 function sug() {
   const q = st.q.trim(), list = q ? MODELS.filter(match).slice(0, 6) : [];
   $('sug').hidden = !list.length; st.sel = -1;
-  $('sug').innerHTML = list.map(m => `<button data-id="${esc(m.id)}">${pic(m)}<span>${esc(m.brand)} ${esc(m.name)} ${esc(m.id)}<small>${esc([m.zh, m.nick].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  $('sug').innerHTML = list.map(m => `<button data-id="${esc(m.id)}">${pic(m)}<span>${esc([m.brand, m.name, m.id].filter(Boolean).join(' '))}<small>${esc([m.zh, m.nick].filter(Boolean).join(' · '))}</small></span></button>`).join('');
 }
 $('q').oninput = e => { st.q = e.target.value; grid(); sug(); };
 $('q').onkeydown = e => {
@@ -150,7 +150,7 @@ function model() {
   const m = MODELS.find(x => x.id === st.model); if (!m) return;
   const d = DATA.filter(x => x.mk === st.mk && x.m === m.id && (x.ci === 0 || st.cond.has(x.ci)) && st.acc.has(x.ai));
   $('mph').innerHTML = pic(m) + (m.photo2 ? pic({ ...m, photo: m.photo2 }) : ''); $('mph').classList.toggle('two', !!m.photo2);
-  $('mt').textContent = `${m.brand} ${m.name}`;
+  $('mt').textContent = `${m.brand} ${m.name || m.id}`;
   $('ms').textContent = [m.id, [m.zh, m.nick].filter(Boolean).join(' '), `${st.mk === 'hk' ? '香港' : '台灣'}市場`, `${d.length} 個叫價`].filter(Boolean).join(' · ');
   $('credit').innerHTML = m.photo ? `相片：${m.page ? `<a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.credit)}</a>` : esc(m.credit)}${m.license ? '（' + esc(m.license) + '）' : ''}` : (LIVE ? '' : '示範數據：全部叫價均為模擬。');
   const ret = val(retH(m)), NEW = d.filter(x => x.ci === 0), USED = d.filter(x => x.ci > 0);
