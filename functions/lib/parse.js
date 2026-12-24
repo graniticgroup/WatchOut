@@ -18,7 +18,8 @@ const normBrand = b => { const k = String(b || '').trim().toLowerCase(); return 
 // Reference numbers become document IDs: upper-case, no spaces, "/" kept as "-".
 const normRef = r => String(r || '').toUpperCase().replace(/\s+/g, '').replace(/[\/\\#?]+/g, '-').replace(/^-+|-+$/g, '');
 // Same watch written different ways: dial colour added to the reference, or the bezel code left off.
-const REF_ALIASES = { '116500': '116500LN', '116500W': '116500LN', '116500WHT': '116500LN', '116500BLK': '116500LN' };
+const REF_ALIASES = { '116500': '116500LN', '116500W': '116500LN', '116500WHT': '116500LN', '116500BLK': '116500LN',
+  '126500': '126500LN', '126500W': '126500LN', '126500WHT': '126500LN', '126500BLK': '126500LN' };
 const DIAL_SUFFIX = /(BLACK|WHITE|BLK|WHT)$/;
 // -> { ref, dial }  dial is 白面 / 黑面 when the suffix said so, else null
 // Dial colour from the post text: 黑面 / 白面 / null. "熊貓 / panda" is the white-dial Daytona; "黑熊貓 / 反熊貓" the black.
@@ -29,13 +30,16 @@ function dialFromText(t) {
   return black && !white ? '黑面' : white && !black ? '白面' : null;
 }
 // Models sold in two dials that WatchOut lists separately: reference -> { 黑面: id, 白面: id }
-const DIAL_MODELS = { '116500LN': { '黑面': '116500LN-BLK', '白面': '116500LN-WHT' } };
+const DIAL_MODELS = {
+  '116500LN': { '黑面': '116500LN-BLK', '白面': '116500LN-WHT' },
+  '126500LN': { '黑面': '126500LN-BLK', '白面': '126500LN-WHT' }
+};
 function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
 function canonRef(raw) {
   let r = normRef(raw), dial = null;
   const m = r.match(DIAL_SUFFIX);
   if (m && /\d{5,}[A-Z]*$/.test(r.slice(0, -m[1].length))) { dial = /^(BLACK|BLK)$/.test(m[1]) ? '黑面' : '白面'; r = r.slice(0, -m[1].length); }
-  if (r === '116500W') dial = '白面';
+  if (r === '116500W' || r === '126500W') dial = '白面';
   return { ref: REF_ALIASES[r] || r, dial };
 }
 
