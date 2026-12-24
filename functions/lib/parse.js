@@ -83,6 +83,33 @@ const DIAL_REQUIRED = new Set(Object.keys(DIAL_MODELS));
 const HIDDEN_POOLS = new Set([...DIAL_REQUIRED, ...Object.keys(AMBIGUOUS_REFS)]);
 function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
 
+// Rolex reference -> collection name, so a wrong name from a post ("268622 Daytona") is not used.
+const RX_FAMILY = [
+  [/^(16550|16570|216570|226570)$/, 'Explorer II'],
+  [/^(1165\d\d|1265\d\d|165\d\d)$/, 'Cosmograph Daytona'],
+  [/^(14060|114060|124060|5512|5513)$/, 'Submariner'],
+  [/^(16610|16613|16618|16800|16803|1166(10|13|18|19)|1266(10|13|18|19))$/, 'Submariner Date'],
+  [/^(116660|126660|136660|126067)$/, 'Deepsea'],
+  [/^(16600|16660|116600|126600|126603)$/, 'Sea-Dweller'],
+  [/^(1167\d\d|1267\d\d|167\d\d)$/, 'GMT-Master II'],
+  [/^(11668\d|126680|126688)$/, 'Yacht-Master II'],
+  [/^(1166(21|22|55|58|59)|1266(21|22|55|59)|2266(27|58|59)|2686(21|22|55)|1686\d\d|1696\d\d|1662\d)$/, 'Yacht-Master'],
+  [/^(14270|114270|124270|124273|214270|224270)$/, 'Explorer'],
+  [/^(3269\d\d|3262\d\d|3261\d\d|3369\d\d|3362\d\d)$/, 'Sky-Dweller'],
+  [/^116400$/, 'Milgauss'], [/^(116900|126900|14000|14010|114210)$/, 'Air-King'],
+  [/^(1272\d\d|1273\d\d)$/, 'Land-Dweller'], [/^525\d\d$/, 'Perpetual 1908'],
+  [/^(18\d\d\d|118\d\d\d|128\d\d\d|218\d\d\d|228\d\d\d)$/, 'Day-Date'],
+  [/^(114200|114300|116000|115200|115234|124200|124300|126000|134300|176\d\d\d|177\d\d\d|276200|277\d\d\d|126003|134303|67480|67483|76094|15000|15053|15200|15505)$/, 'Oyster Perpetual'],
+  [/^(1781\d\d|1782\d\d|1783\d\d|2782\d\d|2783\d\d|2785\d\d|68\d\d\d|78\d\d\d)$/, 'Datejust 31'],
+  [/^(1791\d\d|1793\d\d|2791\d\d|2793\d\d|2794\d\d|69\d\d\d|79173|79174|79178)$/, 'Lady-Datejust'],
+  [/^(16[0-2]\d\d|1161\d\d|1162\d\d|1163\d\d|1262\d\d|1263\d\d|1183\d\d)$/, 'Datejust']
+];
+function rolexFamily(ref) {
+  const m = String(ref).match(/^(\d{5,6})/); if (!m) return null;
+  for (const [re, f] of RX_FAMILY) if (re.test(m[1])) return f;
+  return null;
+}
+
 // Condition → one of 全新 / 99新 / 95新 / 9成新 / 二手 (other used)
 function normCondition(c, text = '') {
   const s = `${c || ''} ${text}`;
@@ -162,4 +189,4 @@ const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x
 const monthOf = d => { const t = new Date(new Date(d).getTime() + 8 * 36e5); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}`; }; // HK/TW time
 const monthsAgo = (n, now = new Date()) => monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 15)));
 
-module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, DIAL_REQUIRED, AMBIGUOUS_REFS, HIDDEN_POOLS, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
+module.exports = { sha, normBrand, normRef, canonRef, rolexFamily, dialFromText, splitByDial, DIAL_MODELS, DIAL_REQUIRED, AMBIGUOUS_REFS, HIDDEN_POOLS, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };

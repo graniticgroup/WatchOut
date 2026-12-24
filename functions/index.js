@@ -47,7 +47,9 @@ async function ensureModel(id, brand, name, year) {
   const base = vm ? ((await db.doc(`models/${vm[1]}`).get()).data() || null) : null;
   const photo = base && base.photoUrl ? { photoUrl: base.photoUrl, photoCredit: base.photoCredit || '', photoLicense: base.photoLicense || '', photoPage: base.photoPage || '' }
     : ((await findPhoto(brand, name, id)) || {});
-  const doc = { brand, name: tag ? `${(base && base.name) || name || vm[1]} ${tag}` : (name || id), ref: id, aliases: vm ? [vm[1], tag] : [], nameZh: '',
+  const fam = brand === 'Rolex' ? P.rolexFamily(id) : null;
+  const keep = n => n && fam && String(n).startsWith(fam) ? n : null;   // "Datejust 41" is more precise than "Datejust"
+  const doc = { brand, name: tag ? `${(base && base.name) || keep(name) || fam || name || vm[1]} ${tag}` : (keep(name) || fam || name || id), ref: id, aliases: vm ? [vm[1], tag] : [], nameZh: '',
     retailHKD: 0, retailTWD: 0, yearFrom: year || null, yearTo: year || null, ...photo, photoChecked: true, createdAt: FieldValue.serverTimestamp() };
   await ref.set(doc);
   return doc;
