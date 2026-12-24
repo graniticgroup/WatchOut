@@ -154,6 +154,23 @@ async function ingestNews(n) {
 }
 
 exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeoutSeconds: 300, memory: '512MiB', cors: false }, async (req, res) => {
+  // GET ?pending=1 (with x-api-key): posts waiting for a dial colour or a full reference, for the uploader to re-check.
+  if (req.method === 'GET' && req.query.pending) {
+    if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });
+    const pools = [...P.HIDDEN_POOLS], out = [];
+    for (let i = 0; i < pools.length; i += 10) {
+      const snap = await db.collection('listings').where('model', 'in', pools.slice(i, i + 10)).get();
+      for (const d of snap.docs) out.push({ id: d.id, ...d.data() });
+    }
+    const priv = out.length ? await db.getAll(...out.map(x => db.doc(`listingPrivate/${x.id}`))) : [];
+    const items = out.map((x, i) => {
+      const p = priv[i].exists ? priv[i].data() : {}, cut = x.id.lastIndexOf('_');
+      const choices = P.AMBIGUOUS_REFS[x.model] || ['黑面', '白面'];
+      return { groupId: p.groupId || x.id.slice(0, cut), postId: p.postId || x.id.slice(cut + 1), currentModel: x.model,
+        send: P.AMBIGUOUS_REFS[x.model] ? 'model' : 'dial', choices, sameWatchAs: x.duplicateOf || null, postUrl: p.url || '' };
+    }).sort((a, b) => a.currentModel.localeCompare(b.currentModel) || a.groupId.localeCompare(b.groupId));
+    return res.json({ count: items.length, items });
+  }
   if (req.method === 'GET') return res.json({ ok: true, service: 'WatchOut ingest' });
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });

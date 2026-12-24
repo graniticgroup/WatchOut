@@ -14,13 +14,13 @@ const query = (col, filters = []) => ({
   where(f, op, v) { return query(col, [...filters, [f, op, v]]); },
   async get() {
     const docs = [...store.entries()].filter(([p]) => p.startsWith(col + '/') && p.split('/').length === 2)
-      .filter(([, d]) => filters.every(([f, op, v]) => op === '==' ? d[f] === v : op === '>=' ? d[f] >= v : true))
+      .filter(([, d]) => filters.every(([f, op, v]) => op === '==' ? d[f] === v : op === '>=' ? d[f] >= v : op === 'in' ? v.includes(d[f]) : true))
       .map(([p, d]) => ({ id: p.split('/')[1], data: () => JSON.parse(JSON.stringify(d)), ref: docRef(p) }));
     return { docs };
   }
 });
 const fakeApp = { initializeApp() {} };
-const fakeFs = { getFirestore: () => ({ doc: docRef, collection: c => query(c) }), FieldValue: { serverTimestamp: () => 'TS' } };
+const fakeFs = { getFirestore: () => ({ doc: docRef, collection: c => query(c), getAll: (...refs) => Promise.all(refs.map(r => r.get())) }), FieldValue: { serverTimestamp: () => 'TS' } };
 let handler;
 const fakeHttps = { onRequest: (opts, h) => (handler = h) };
 const fakeParams = { defineSecret: () => ({ value: () => 'secret' }) };
@@ -91,6 +91,14 @@ const call = async (body, key = 'secret') => {
     { groupId: 'g', postId: 'd1', brand: 'Rolex', model: '126334G', listingPrice: 'HK$150000', authorId: 'q2', postedAt: '2026-12-20T06:00:00Z' } ] });
   assert.ok(r3.out.skipped[0].reason.startsWith('reference incomplete'), JSON.stringify(r3.out));
   assert.strictEqual(store.get('listings/g_bare').model, '116610LV');
+  // pending list for the uploader
+  const pend = async key => { let code = 200, out; await handler({ method: 'GET', query: { pending: '1' }, get: h => (h === 'x-api-key' ? key : '') }, { status(c) { code = c; return this; }, json(o) { out = o; } }); return { code, out }; };
+  assert.strictEqual((await pend('wrong')).code, 401);
+  store.set('listings/g_wait', { model: '126710', brand: 'Rolex', market: 'hk', referenceMonth: '2026-12', duplicateOf: null });
+  store.set('listingPrivate/g_wait', { groupId: 'g', postId: 'wait', url: 'https://fb/x' });
+  const pl = (await pend('secret')).out;
+  assert.ok(pl.count >= 1 && pl.items.every(i => i.groupId && i.postId && i.choices.length), JSON.stringify(pl));
+  assert.deepStrictEqual(pl.items.find(i => i.postId === 'wait').choices, ['126710BLRO', '126710BLNR', '126710GRNR']);
   assert.strictEqual(store.get('models/126334-DIA').name, 'Datejust 41 鑽面'); assert.strictEqual(store.get('models/126334-DIA').photoUrl, 'https://x/p.jpg');
   assert.strictEqual(store.get('listings/g_old').model, '126500LN-BLK'); assert.strictEqual(store.get('listings/g_old').dial, '黑面');
   console.log('ingest test passed', JSON.stringify(r.out));
