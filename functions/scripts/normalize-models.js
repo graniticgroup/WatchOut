@@ -57,8 +57,8 @@ async function hidePools(models, all) {
   if (!apply) { await hidePools(models, false); console.log('DRY_RUN_DONE (nothing written)'); return; }
 
   // 2) create missing targets, move listings, refresh figures, remove the merged models
-  let moved = 0;
-  for (const t of targets) {
+  let moved = 0, done = 0;
+  const one = async t => {
     const srcs = plan[t];
     if (!models[t]) {
       const vm = t.match(/^(.+)-(DIA|BLK|WHT)$/), base = vm && models[vm[1]];
@@ -89,7 +89,11 @@ async function hidePools(models, all) {
     }
     await refreshStats(t);
     for (const id of ids) { await db.doc(`models/${id}`).delete(); delete models[id]; }
-  }
+    if (++done % 20 === 0) console.log(`progress ${done}/${targets.length}`);
+  };
+  // 8 targets at a time; -DIA / -BLK / -WHT targets last, so their plain model already exists to copy the name and photo from.
+  const order = [...targets.filter(t => !/-(DIA|BLK|WHT)$/.test(t)), ...targets.filter(t => /-(DIA|BLK|WHT)$/.test(t))];
+  for (let i = 0; i < order.length; i += 8) await Promise.all(order.slice(i, i + 8).map(one));
   console.log(`MERGED: ${moved} listings moved, ${nSrc} models removed`);
   await hidePools(models, false);
   console.log('NORMALIZE_DONE');
