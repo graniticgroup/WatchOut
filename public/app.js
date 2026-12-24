@@ -160,17 +160,22 @@ function model() {
   $('kpis').innerHTML = `<div><span class="note">全新 · 近 3 個月中位</span><b>${a0}</b>${sub(p0, c0, a0)}</div><div><span class="note">二手 · 近 3 個月中位</span><b>${a1}</b>${sub(p1, c1, a1)}</div><div><span class="note">公價</span><b>${ret ? short(ret) : '—'}</b></div><div><span class="note">叫價數量（12 個月）</span><b>${d.length}</b><span class="note">全新 ${NEW.length} · 二手 ${USED.length}</span></div>`;
   const acc = css('--acc'), lo = mix(css('--panel'), acc, .2), ink = css('--ink'), mute = css('--mute'), line = css('--line');
   $('y0').textContent = m.from; $('y1').textContent = m.to; $('gbar').style.background = `linear-gradient(90deg,${lo},${acc})`;
-  const xs = d.map(x => val(x.hkd)).concat(ret ? [ret] : []), xmin = xs.length ? Math.min(...xs) * .95 : 0, xmax = xs.length ? Math.max(...xs) * 1.03 : 1;
+  // X axis = reference month, Y axis = price. Show from the first month with data (at least the last 3 months).
+  const first = d.length ? Math.min(...d.map(x => x.mi)) : 9, x0 = Math.min(first, 9);
+  const ys = d.map(x => val(x.hkd)).concat(ret ? [ret] : []), ymin = ys.length ? Math.min(...ys) * .95 : 0, ymax = ys.length ? Math.max(...ys) * 1.03 : 1;
   [NEW, USED].forEach((set, i) => {
     $('n' + i).textContent = `${set.length} 個叫價`;
-    const pts = set.map(x => ({ x: Math.round(val(x.hkd)), y: x.mi + x.jy, o: x }));
-    const ds = [{ type: 'scatter', data: pts, pointRadius: 6, pointHoverRadius: 9, pointBackgroundColor: pts.map(p => mix(lo, acc, p.o.yr ? (p.o.yr - m.from) / Math.max(1, m.to - m.from) : .5)), pointBorderColor: 'rgba(255,255,255,.75)', pointBorderWidth: 1 }];
-    if (ret) ds.push({ type: 'line', data: [{ x: ret, y: -.5 }, { x: ret, y: 11.5 }], borderColor: ink, borderDash: [6, 5], borderWidth: 2, pointRadius: 0 });
+    const pts = set.map(x => ({ x: x.mi + x.jy * 1.2, y: Math.round(val(x.hkd)), o: x }));
+    // Trend: median asking price of each month that has listings
+    const trend = []; for (let mi = x0; mi <= 11; mi++) { const a = set.filter(x => x.mi === mi).map(x => val(x.hkd)); if (a.length) trend.push({ x: mi, y: Math.round(med(a)), n: a.length }); }
+    const ds = [{ type: 'scatter', data: pts, pointRadius: 5, pointHoverRadius: 8, pointBackgroundColor: pts.map(p => mix(lo, acc, p.o.yr ? (p.o.yr - m.from) / Math.max(1, m.to - m.from) : .5)), pointBorderColor: 'rgba(255,255,255,.75)', pointBorderWidth: 1, order: 2 },
+      { type: 'line', data: trend, borderColor: ink, backgroundColor: ink, borderWidth: 3, pointRadius: 4, pointHoverRadius: 6, tension: 0, order: 1, trend: true }];
+    if (ret) ds.push({ type: 'line', data: [{ x: x0 - .5, y: ret }, { x: 11.5, y: ret }], borderColor: ink, borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, order: 3 });
     const opt = { responsive: true, maintainAspectRatio: false, animation: matchMedia('(prefers-reduced-motion:reduce)').matches ? false : { duration: 300 },
-      plugins: { legend: { display: false }, tooltip: { filter: t => t.datasetIndex === 0, displayColors: false, padding: 10, bodyFont: { size: 14, family: '"Noto Sans TC", system-ui, sans-serif' },
-        callbacks: { title: () => '', label: c => { const o = c.raw.o; return [`價錢：${fmt(c.raw.x)}`, `製造年份：${o.yr || '未註明'}`, `狀態：${CONDS[o.ci]}`, `配件：${ACCS[o.ai]}`]; } } } },
-      scales: { x: { type: 'linear', min: xmin, max: xmax, title: { display: true, text: '叫價 (' + st.cur + ')', color: mute }, ticks: { color: mute, callback: v => short(v), maxTicksLimit: 6 }, grid: { color: line } },
-        y: { type: 'linear', min: -.5, max: 11.5, afterBuildTicks: ax => { ax.ticks = MONTHS.map((_, j) => ({ value: j })); }, title: { display: true, text: '參考月份', color: mute }, ticks: { color: mute, callback: v => MONTHS[v] || '' }, grid: { color: line } } } };
+      plugins: { legend: { display: false }, tooltip: { filter: t => t.datasetIndex < 2, displayColors: false, padding: 10, bodyFont: { size: 14, family: '"Noto Sans TC", system-ui, sans-serif' },
+        callbacks: { title: () => '', label: c => { if (c.datasetIndex === 1) return [`${MONTHS[c.raw.x]} 中位數：${fmt(c.raw.y)}`, `${c.raw.n} 個叫價`]; const o = c.raw.o; return [`價錢：${fmt(c.raw.y)}`, `製造年份：${o.yr || '未註明'}`, `狀態：${CONDS[o.ci]}`, `配件：${ACCS[o.ai]}`]; } } } },
+      scales: { x: { type: 'linear', min: x0 - .5, max: 11.5, afterBuildTicks: ax => { ax.ticks = MONTHS.map((_, j) => ({ value: j })).filter(t => t.value >= x0); }, title: { display: true, text: '參考月份', color: mute }, ticks: { color: mute, callback: v => MONTHS[v] || '', maxRotation: 0, autoSkip: true }, grid: { color: line } },
+        y: { type: 'linear', suggestedMin: ymin, suggestedMax: ymax, title: { display: true, text: '叫價 (' + st.cur + ')', color: mute }, ticks: { color: mute, callback: v => short(v), maxTicksLimit: 7 }, grid: { color: line } } } };
     const box = $('cv' + i).parentNode; box.querySelector('p')?.remove();
     if (charts[i]) { charts[i].destroy(); charts[i] = null; }
     if (!window.Chart) { box.insertAdjacentHTML('beforeend', '<p>圖表程式庫未能載入。</p>'); return; }
