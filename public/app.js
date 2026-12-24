@@ -70,7 +70,7 @@ async function live() {
   NEWS = ns.docs.map(d => { const x = d.data(); return { t: x.title, d: x.summary, src: x.sourceName, u: x.url }; });
   // Official brand photos (public/photos.json) take priority over the free photos stored in Firestore.
   const OFF = await fetch('photos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  for (const m of MODELS) { const o = OFF[m.id]; if (o && o.url) Object.assign(m, { photo: o.url, credit: (o.note ? o.note + ' · ' : '') + (o.brand || m.brand) + ' 官方網站', license: '', page: o.page || '' }); }
+  for (const m of MODELS) { const o = OFF[m.id]; if (o && o.url) Object.assign(m, { photo: o.url, photo2: o.url2 || '', credit: o.credit || ((o.note ? o.note + ' · ' : '') + (o.brand || m.brand) + ' 官方網站'), license: '', page: o.page || '' }); }
 }
 async function loadModel(id) {
   if (loaded.has(id) || !fs) return;
@@ -149,7 +149,7 @@ const charts = [];
 function model() {
   const m = MODELS.find(x => x.id === st.model); if (!m) return;
   const d = DATA.filter(x => x.mk === st.mk && x.m === m.id && (x.ci === 0 || st.cond.has(x.ci)) && st.acc.has(x.ai));
-  $('mph').innerHTML = pic(m);
+  $('mph').innerHTML = pic(m) + (m.photo2 ? pic({ ...m, photo: m.photo2 }) : ''); $('mph').classList.toggle('two', !!m.photo2);
   $('mt').textContent = `${m.brand} ${m.name}`;
   $('ms').textContent = [m.id, [m.zh, m.nick].filter(Boolean).join(' '), `${st.mk === 'hk' ? '香港' : '台灣'}市場`, `${d.length} 個叫價`].filter(Boolean).join(' · ');
   $('credit').innerHTML = m.photo ? `相片：${m.page ? `<a href="${esc(m.page)}" target="_blank" rel="noopener">${esc(m.credit)}</a>` : esc(m.credit)}${m.license ? '（' + esc(m.license) + '）' : ''}` : (LIVE ? '' : '示範數據：全部叫價均為模擬。');
