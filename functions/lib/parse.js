@@ -35,7 +35,7 @@ const DIAL_MODELS = {
   '126500LN': { '黑面': '126500LN-BLK', '白面': '126500LN-WHT' }
 };
 // For these, a listing without a known dial is not stored (the uploader must send 黑面 or 白面).
-const DIAL_REQUIRED = new Set(['126500LN']);
+const DIAL_REQUIRED = new Set(['116500LN', '126500LN']);
 function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
 function canonRef(raw) {
   let r = normRef(raw), dial = null;
