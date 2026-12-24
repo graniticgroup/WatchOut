@@ -21,6 +21,16 @@ const normRef = r => String(r || '').toUpperCase().replace(/\s+/g, '').replace(/
 const REF_ALIASES = { '116500': '116500LN', '116500W': '116500LN', '116500WHT': '116500LN', '116500BLK': '116500LN' };
 const DIAL_SUFFIX = /(BLACK|WHITE|BLK|WHT)$/;
 // -> { ref, dial }  dial is 白面 / 黑面 when the suffix said so, else null
+// Dial colour from the post text: 黑面 / 白面 / null. "熊貓 / panda" is the white-dial Daytona; "黑熊貓 / 反熊貓" the black.
+function dialFromText(t) {
+  const s = String(t || '');
+  const black = /黑熊貓|反熊貓|reverse\s*panda|黑面|黑盤|黑色面|黑錶面|黑底|黑色錶盤|black\s*dial|\bblack\b|\bblk\b/i.test(s);
+  const white = /(?<![黑反])熊貓|(?<!reverse\s?)panda|白面|白盤|白色面|白錶面|白底|白色錶盤|white\s*dial|\bwhite\b|\bwht\b/i.test(s);
+  return black && !white ? '黑面' : white && !black ? '白面' : null;
+}
+// Models sold in two dials that WatchOut lists separately: reference -> { 黑面: id, 白面: id }
+const DIAL_MODELS = { '116500LN': { '黑面': '116500LN-BLK', '白面': '116500LN-WHT' } };
+function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
 function canonRef(raw) {
   let r = normRef(raw), dial = null;
   const m = r.match(DIAL_SUFFIX);
@@ -108,4 +118,4 @@ const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x
 const monthOf = d => { const t = new Date(new Date(d).getTime() + 8 * 36e5); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}`; }; // HK/TW time
 const monthsAgo = (n, now = new Date()) => monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 15)));
 
-module.exports = { sha, normBrand, normRef, canonRef, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
+module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
