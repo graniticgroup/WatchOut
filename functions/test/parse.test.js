@@ -58,6 +58,7 @@ assert.strictEqual(P.splitByDial('126500LN', '白面'), '126500LN-WHT');
 assert.strictEqual(P.splitByDial('126500LN', '黑面'), '126500LN-BLK');
 const C = (r, b) => P.canonRef(r, b).ref;
 assert.strictEqual(C('5167A-001', 'Patek Philippe'), '5167A'); assert.strictEqual(C('5167-1A-001', '百達翡麗'), '5167-1A');
+assert.strictEqual(C('5267-200', 'Patek Philippe'), '5267-200A'); assert.strictEqual(C('5269-200R-001', 'Patek Philippe'), '5269-200R');
 assert.strictEqual(C('PAM359', 'Panerai'), 'PAM00359'); assert.strictEqual(C('00359', '沛納海'), 'PAM00359');
 assert.strictEqual(C('21030422001001', 'Omega'), '210.30.42.20.01.001'); assert.strictEqual(C('M79830RB-0010', 'Tudor'), '79830RB');
 assert.strictEqual(C('126334G', 'Rolex'), '126334-DIA'); assert.strictEqual(C('126334BLUE', 'Rolex'), '126334');

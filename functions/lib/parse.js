@@ -50,7 +50,7 @@ const COLOUR_DIAL = s => /^(BLK|BLACK)$/.test(s) ? '黑面' : /^(WHT|WHITE|W)$/.
 function canonRef(raw, brand) {
   let r = normRef(raw), dial = null, dia = false;
   const b = normBrand(brand || '');
-  if (b === 'Patek Philippe') r = r.replace(/-\d{3}$/, '');
+  if (b === 'Patek Philippe') r = r.replace(/-0\d{2}$/, '');
   else if (b === 'Omega') { const d = r.replace(/\./g, ''); if (/^\d{14}$/.test(d)) r = d.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})(\d{3})$/, '$1.$2.$3.$4.$5.$6'); }
   else if (b === 'Tudor') r = r.replace(/^M(?=\d{5})/, '').replace(/(?<=^\d{5}[A-Z]*)-\d{4}$/, '');
   if (b === 'Panerai' || /^PAM\d/.test(r)) { const m = r.match(/^(?:PAM)?0*(\d{1,5})$/); if (m) r = 'PAM' + m[1].padStart(5, '0'); }
