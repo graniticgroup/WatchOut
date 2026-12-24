@@ -128,7 +128,7 @@ header{background:var(--deep);color:var(--onDeep);position:sticky;top:0;z-index:
 .plot{position:relative;height:min(58vh,460px);min-height:340px}.plot p{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);margin:0}
 .leg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute)}
 .grad{display:flex;align-items:center;gap:8px}.grad i{display:block;width:150px;height:10px;border-radius:5px}
-.ret{display:inline-block;height:18px;border-left:2px dashed var(--ink);vertical-align:middle;margin-right:6px}
+.ret,.trend{display:inline-block;width:22px;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:6px}.trend{border-top:3px solid var(--ink);border-radius:2px}
 </style>
 <main id="model" hidden>
 <section class="w mp">
@@ -143,6 +143,7 @@ header{background:var(--deep);color:var(--onDeep);position:sticky;top:0;z-index:
   </div>
   <div class="leg">
     <span class="grad">製造年份 <span id="y0"></span><i id="gbar"></i><span id="y1"></span></span>
+    <span><span class="trend"></span>每月中位數（趨勢）</span>
     <span><span class="ret"></span>公價</span>
     <span class="note" id="credit"></span>
   </div>
