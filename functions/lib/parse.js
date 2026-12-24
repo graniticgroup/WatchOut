@@ -86,11 +86,12 @@ function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial
 // Rolex reference -> collection name, so a wrong name from a post ("268622 Daytona") is not used.
 const RX_FAMILY = [
   [/^(16550|16570|216570|226570)$/, 'Explorer II'],
-  [/^(1165\d\d|1265\d\d|165\d\d)$/, 'Cosmograph Daytona'],
+  [/^(1165\d\d|1265\d\d|165[12]\d)$/, 'Cosmograph Daytona'],
   [/^(14060|114060|124060|5512|5513)$/, 'Submariner'],
   [/^(16610|16613|16618|16800|16803|1166(10|13|18|19)|1266(10|13|18|19))$/, 'Submariner Date'],
   [/^(116660|126660|136660|126067)$/, 'Deepsea'],
   [/^(16600|16660|116600|126600|126603)$/, 'Sea-Dweller'],
+  [/^(16750|16753|16758|16700)$/, 'GMT-Master'],
   [/^(1167\d\d|1267\d\d|167\d\d)$/, 'GMT-Master II'],
   [/^(11668\d|126680|126688)$/, 'Yacht-Master II'],
   [/^(1166(21|22|55|58|59)|1266(21|22|55|59)|2266(27|58|59)|2686(21|22|55)|1686\d\d|1696\d\d|1662\d)$/, 'Yacht-Master'],
