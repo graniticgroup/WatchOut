@@ -15,35 +15,73 @@ const BRANDS = {
   'tag heuer': 'TAG Heuer', '泰格豪雅': 'TAG Heuer', hublot: 'Hublot', '宇舶': 'Hublot', 'jaeger-lecoultre': 'Jaeger-LeCoultre', jlc: 'Jaeger-LeCoultre', '積家': 'Jaeger-LeCoultre'
 };
 const normBrand = b => { const k = String(b || '').trim().toLowerCase(); return BRANDS[k] || String(b || '').trim(); };
-// Reference numbers become document IDs: upper-case, no spaces, "/" kept as "-".
-const normRef = r => String(r || '').toUpperCase().replace(/\s+/g, '').replace(/[\/\\#?]+/g, '-').replace(/^-+|-+$/g, '');
-// Same watch written different ways: dial colour added to the reference, or the bezel code left off.
-const REF_ALIASES = { '116500': '116500LN', '116500W': '116500LN', '116500WHT': '116500LN', '116500BLK': '116500LN',
-  '126500': '126500LN', '126500W': '126500LN', '126500WHT': '126500LN', '126500BLK': '126500LN' };
-const DIAL_SUFFIX = /(BLACK|WHITE|BLK|WHT)$/;
-// -> { ref, dial }  dial is 白面 / 黑面 when the suffix said so, else null
+// Reference numbers become document IDs: upper-case, no spaces, "/" kept as "-". NFKC turns fancy digits (𝟏𝟏𝟔) into plain ones.
+const normRef = r => String(r || '').normalize('NFKC').toUpperCase().replace(/\s+/g, '').replace(/[\/\\#?]+/g, '-').replace(/^-+|-+$/g, '');
+
+// ---- Rolex reference rules (checked against rolex.com and dealer reference lists, Dec 2026) ----
+// Letters that are part of the official reference (bezel / gem codes).
+const RX_OFFICIAL = ['BLNR', 'BLRO', 'GRNR', 'CHNR', 'VTNR', 'CHNT', 'SABR', 'SACI', 'SATS', 'TBR', 'RBR', 'BBR', 'LN', 'LV', 'LB', 'DB', 'GV', 'SA'];
+// Letters posters add for a diamond / gem-set dial: kept as a separate "<ref>-DIA" model (鑽面).
+const RX_DIAMOND = new Set(['G', 'NG', 'A', 'MOP', 'PAVE', 'GBK', 'D', 'DIA']);
+// Dial colours / nicknames posters add after the digits: dropped. Other letters are left alone.
+const RX_COLOUR = new Set(['BLK', 'BLACK', 'WHT', 'WHITE', 'W', 'BLUE', 'GREY', 'GRAY', 'GREEN', 'GRN', 'RED', 'SLV', 'SILVER', 'CHO', 'CHOC', 'PINK', 'MINT', 'PALM', 'WIM', 'EIM', 'SUN', 'ZER', 'ZI', 'OLD', 'SOLD', 'PAUL', 'FULL', 'MET', 'METE', 'YML', 'PN', 'PNM', 'GMT', 'J', 'K', 'T', 'NJ', 'COKE', 'LM', 'HLRO', 'VNTR']);
+// Spellings that mean one specific official reference.
+const REF_ALIASES = {
+  '116500': '116500LN', '126500': '126500LN', '12671BLNR': '126710BLNR', '126710VTNR': '126720VTNR', '126720BLRO': '126720VTNR', '126720': '126720VTNR',
+  '114060LN': '114060', '124060LN': '124060', '16610LN': '16610', '116509LN': '116509',
+  '116515': '116515LN', '126515': '126515LN', '126518': '126518LN', '126519': '126519LN',
+  '116619': '116619LB', '116659': '116659SABR', '116713': '116713LN', '116713GRNR': '116713LN', '116718': '116718LN',
+  '126711': '126711CHNR', '126713': '126713GRNR', '126715': '126715CHNR', '126718': '126718GRNR', '126719': '126719BLRO', '126719BLNR': '126719BLRO',
+  '126610LB': '126610', '126589': '126589RBR',
+  // Patek: same reference written short / long
+  '5267-200': '5267-200A', '5267A': '5267-200A', '5268R-200R': '5268-200R', '5269R': '5269-200R', '1200A': '7300-1200A',
+  // AP: zero typed for the letter O
+  '264700R': '26470OR'
+};
+// Bare numbers that match more than one official reference: not stored until the uploader sends the full one.
+const AMBIGUOUS_REFS = {
+  '116610': ['116610LN', '116610LV'], '126610': ['126610LN', '126610LV'],
+  '116613': ['116613LB', '116613LN'], '126613': ['126613LB', '126613LN'],
+  '116618': ['116618LB', '116618LN'], '126618': ['126618LB', '126618LN'],
+  '116710': ['116710BLNR', '116710LN'], '126710': ['126710BLRO', '126710BLNR', '126710GRNR']
+};
+const COLOUR_DIAL = s => /^(BLK|BLACK)$/.test(s) ? '黑面' : /^(WHT|WHITE|W)$/.test(s) ? '白面' : null;
+// -> { ref, dial, dia }  dial = 白面 / 黑面 when a colour suffix said so; dia = true for a diamond-dial suffix
+function canonRef(raw, brand) {
+  let r = normRef(raw), dial = null, dia = false;
+  const b = normBrand(brand || '');
+  if (b === 'Patek Philippe') r = r.replace(/-\d{3}$/, '');
+  else if (b === 'Omega') { const d = r.replace(/\./g, ''); if (/^\d{14}$/.test(d)) r = d.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})(\d{3})$/, '$1.$2.$3.$4.$5.$6'); }
+  else if (b === 'Tudor') r = r.replace(/^M(?=\d{5})/, '').replace(/(?<=^\d{5}[A-Z]*)-\d{4}$/, '');
+  if (b === 'Panerai' || /^PAM\d/.test(r)) { const m = r.match(/^(?:PAM)?0*(\d{1,5})$/); if (m) r = 'PAM' + m[1].padStart(5, '0'); }
+  const m = (b === 'Rolex' || !b) && r.match(/^(\d{4,6})([A-Z]*)$/);
+  if (m) {
+    const [, num, suf] = m;
+    let off = RX_OFFICIAL.find(o => suf === o) || '', rest = off ? '' : suf;
+    if (!off) { off = RX_OFFICIAL.find(o => suf.endsWith(o) && suf !== o) || ''; rest = off ? suf.slice(0, -off.length) : suf; }
+    if (!off) { const o = RX_OFFICIAL.find(o => suf.startsWith(o) && RX_DIAMOND.has(suf.slice(o.length))); if (o) { off = o; rest = suf.slice(o.length); } }
+    if (/^(G|N)LB$/.test(suf)) { off = 'LB'; rest = 'G'; }
+    if (rest && RX_DIAMOND.has(rest)) { dia = true; r = num + off; }
+    else if (!rest || RX_COLOUR.has(rest)) { dial = rest ? COLOUR_DIAL(rest) : null; r = num + off; }
+  }
+  r = REF_ALIASES[r] || r;
+  if (dia) r += '-DIA';
+  return { ref: r, dial, dia };
+}
 // Dial colour from the post text: 黑面 / 白面 / null. "熊貓 / panda" is the white-dial Daytona; "黑熊貓 / 反熊貓" the black.
 function dialFromText(t) {
   const s = String(t || '');
   const black = /黑熊貓|反熊貓|reverse\s*panda|黑面|黑盤|黑色面|黑錶面|黑底|黑色錶盤|black\s*dial|\bblack\b|\bblk\b/i.test(s);
-  const white = /(?<![黑反])熊貓|(?<!reverse\s?)panda|白面|白盤|白色面|白錶面|白底|白色錶盤|white\s*dial|\bwhite\b|\bwht\b/i.test(s);
+  const white = /(?<![黑反])熊貓|(?<!reverse\s?)panda|白面|白盤|白色面|白錶面|白底|白色錶盤|white\s*dial|\bwhite\b|\bwht\b|polar|北極/i.test(s);
   return black && !white ? '黑面' : white && !black ? '白面' : null;
 }
 // Models sold in two dials that WatchOut lists separately: reference -> { 黑面: id, 白面: id }
-const DIAL_MODELS = {
-  '116500LN': { '黑面': '116500LN-BLK', '白面': '116500LN-WHT' },
-  '126500LN': { '黑面': '126500LN-BLK', '白面': '126500LN-WHT' }
-};
-// For these, a listing without a known dial is not stored (the uploader must send 黑面 or 白面).
-const DIAL_REQUIRED = new Set(['116500LN', '126500LN']);
+const DIAL_MODELS = Object.fromEntries(['116500LN', '126500LN', '116520', '216570', '226570']
+  .map(r => [r, { '黑面': r + '-BLK', '白面': r + '-WHT' }]));
+// Not stored without a known dial / full reference: the uploader must send 黑面 / 白面, or e.g. 116610LV.
+const DIAL_REQUIRED = new Set(Object.keys(DIAL_MODELS));
+const HIDDEN_POOLS = new Set([...DIAL_REQUIRED, ...Object.keys(AMBIGUOUS_REFS)]);
 function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
-function canonRef(raw) {
-  let r = normRef(raw), dial = null;
-  const m = r.match(DIAL_SUFFIX);
-  if (m && /\d{5,}[A-Z]*$/.test(r.slice(0, -m[1].length))) { dial = /^(BLACK|BLK)$/.test(m[1]) ? '黑面' : '白面'; r = r.slice(0, -m[1].length); }
-  if (r === '116500W' || r === '126500W') dial = '白面';
-  return { ref: REF_ALIASES[r] || r, dial };
-}
 
 // Condition → one of 全新 / 99新 / 95新 / 9成新 / 二手 (other used)
 function normCondition(c, text = '') {
@@ -124,4 +162,4 @@ const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x
 const monthOf = d => { const t = new Date(new Date(d).getTime() + 8 * 36e5); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}`; }; // HK/TW time
 const monthsAgo = (n, now = new Date()) => monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 15)));
 
-module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, DIAL_REQUIRED, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
+module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, DIAL_REQUIRED, AMBIGUOUS_REFS, HIDDEN_POOLS, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };

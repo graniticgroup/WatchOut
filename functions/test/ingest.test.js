@@ -82,6 +82,16 @@ const call = async (body, key = 'secret') => {
     { groupId: 'g', postId: 'old', brand: 'Rolex', model: '126500LN', dial: '黑面', listingPrice: 'HK$200000', authorId: 'z', postedAt: '2026-12-20T06:00:00Z' } ] });
   assert.deepStrictEqual(r2.out.skipped.map(s => s.reason), ['dial unknown: send dial 黑面 or 白面']);
   assert.strictEqual(r2.out.moved, 1);
+  // bare 116610 refused; stored 116610 re-sent as 116610LV moves; 126334G -> 126334-DIA named from the plain model
+  store.set('listings/g_bare', { model: '116610', brand: 'Rolex', productionYear: 2015, priceHKD: 90000, market: 'hk', referenceMonth: '2026-12', duplicateOf: null });
+  store.set('models/126334', { brand: 'Rolex', name: 'Datejust 41', photoUrl: 'https://x/p.jpg', photoChecked: true });
+  const r3 = await call({ listings: [
+    { groupId: 'g', postId: 'b2', brand: 'Rolex', model: '116610', listingPrice: 'HK$90000', authorId: 'q', postedAt: '2026-12-20T06:00:00Z' },
+    { groupId: 'g', postId: 'bare', brand: 'Rolex', model: '116610LV', listingPrice: 'HK$90000', authorId: 'q', postedAt: '2026-12-20T06:00:00Z' },
+    { groupId: 'g', postId: 'd1', brand: 'Rolex', model: '126334G', listingPrice: 'HK$150000', authorId: 'q2', postedAt: '2026-12-20T06:00:00Z' } ] });
+  assert.ok(r3.out.skipped[0].reason.startsWith('reference incomplete'), JSON.stringify(r3.out));
+  assert.strictEqual(store.get('listings/g_bare').model, '116610LV');
+  assert.strictEqual(store.get('models/126334-DIA').name, 'Datejust 41 鑽面'); assert.strictEqual(store.get('models/126334-DIA').photoUrl, 'https://x/p.jpg');
   assert.strictEqual(store.get('listings/g_old').model, '126500LN-BLK'); assert.strictEqual(store.get('listings/g_old').dial, '黑面');
   console.log('ingest test passed', JSON.stringify(r.out));
 })().catch(e => { console.error(e); process.exit(1); });

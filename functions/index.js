@@ -42,8 +42,13 @@ async function ensureModel(id, brand, name, year) {
     if (Object.keys(upd).length) await ref.update(upd);
     return { ...d, ...upd };
   }
-  const doc = { brand, name: name || id, ref: id, aliases: [], nameZh: '', retailHKD: 0, retailTWD: 0, yearFrom: year || null, yearTo: year || null,
-    ...((await findPhoto(brand, name, id)) || {}), photoChecked: true, createdAt: FieldValue.serverTimestamp() };
+  // A diamond-dial (-DIA) or black / white (-BLK / -WHT) model takes its name and photo from the plain reference.
+  const vm = id.match(/^(.+)-(DIA|BLK|WHT)$/), tag = vm && { DIA: '鑽面', BLK: '黑面', WHT: '白面' }[vm[2]];
+  const base = vm ? ((await db.doc(`models/${vm[1]}`).get()).data() || null) : null;
+  const photo = base && base.photoUrl ? { photoUrl: base.photoUrl, photoCredit: base.photoCredit || '', photoLicense: base.photoLicense || '', photoPage: base.photoPage || '' }
+    : ((await findPhoto(brand, name, id)) || {});
+  const doc = { brand, name: tag ? `${(base && base.name) || name || vm[1]} ${tag}` : (name || id), ref: id, aliases: vm ? [vm[1], tag] : [], nameZh: '',
+    retailHKD: 0, retailTWD: 0, yearFrom: year || null, yearTo: year || null, ...photo, photoChecked: true, createdAt: FieldValue.serverTimestamp() };
   await ref.set(doc);
   return doc;
 }
@@ -73,14 +78,16 @@ async function ingestListing(x) {
   if (!groupId || !postId) return { skip: 'missing groupId/postId' };
   const id = `${groupId}_${postId}`;
   const ref = db.doc(`listings/${id}`);
-  const brand = P.normBrand(x.brand), cr = P.canonRef(x.model);
+  const brand = P.normBrand(x.brand), cr = P.canonRef(x.model, brand);
   const dial = cr.dial || (x.dial ? P.dialFromText(x.dial) || String(x.dial).slice(0, 20) : null) || P.dialFromText(x.text);
   const model = P.splitByDial(cr.ref, dial);
   const existing = await ref.get();
   if (existing.exists) {
-    // A post first stored without a dial, now re-sent with one: move it to the black / white model.
+    // A post first stored without a dial or full reference (a hidden pool such as 126500LN or 116610),
+    // now re-sent with one: move it to the right model.
     const e = existing.data();
-    if (P.DIAL_MODELS[e.model] && model !== e.model && Object.values(P.DIAL_MODELS[e.model]).includes(model)) {
+    const digits = String(e.model).match(/^\d+/);
+    if (P.HIDDEN_POOLS.has(e.model) && model !== e.model && !P.HIDDEN_POOLS.has(model) && digits && model.startsWith(digits[0])) {
       const m = await ensureModel(model, brand || e.brand, x.modelName, e.productionYear);
       await ref.update({ model, modelName: m.name, dial });
       return { ok: true, model, moved: true };
@@ -88,6 +95,7 @@ async function ingestListing(x) {
     return { skip: 'already stored' };
   }
   if (P.DIAL_REQUIRED.has(model)) return { skip: 'dial unknown: send dial 黑面 or 白面' };
+  if (P.AMBIGUOUS_REFS[model]) return { skip: `reference incomplete: send one of ${P.AMBIGUOUS_REFS[model].join(' / ')}` };
   const price = P.parsePrice(x.listingPrice);
   if (!brand || !model) return { skip: 'no brand/model' };
   if (!price) return { skip: 'no price' };
