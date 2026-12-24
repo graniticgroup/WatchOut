@@ -17,6 +17,17 @@ const BRANDS = {
 const normBrand = b => { const k = String(b || '').trim().toLowerCase(); return BRANDS[k] || String(b || '').trim(); };
 // Reference numbers become document IDs: upper-case, no spaces, "/" kept as "-".
 const normRef = r => String(r || '').toUpperCase().replace(/\s+/g, '').replace(/[\/\\#?]+/g, '-').replace(/^-+|-+$/g, '');
+// Same watch written different ways: dial colour added to the reference, or the bezel code left off.
+const REF_ALIASES = { '116500': '116500LN', '116500W': '116500LN', '116500WHT': '116500LN', '116500BLK': '116500LN' };
+const DIAL_SUFFIX = /(BLACK|WHITE|BLK|WHT)$/;
+// -> { ref, dial }  dial is 白面 / 黑面 when the suffix said so, else null
+function canonRef(raw) {
+  let r = normRef(raw), dial = null;
+  const m = r.match(DIAL_SUFFIX);
+  if (m && /\d{5,}[A-Z]*$/.test(r.slice(0, -m[1].length))) { dial = /^(BLACK|BLK)$/.test(m[1]) ? '黑面' : '白面'; r = r.slice(0, -m[1].length); }
+  if (r === '116500W') dial = '白面';
+  return { ref: REF_ALIASES[r] || r, dial };
+}
 
 // Condition → one of 全新 / 99新 / 95新 / 9成新 / 二手 (other used)
 function normCondition(c, text = '') {
@@ -97,4 +108,4 @@ const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x
 const monthOf = d => { const t = new Date(new Date(d).getTime() + 8 * 36e5); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}`; }; // HK/TW time
 const monthsAgo = (n, now = new Date()) => monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 15)));
 
-module.exports = { sha, normBrand, normRef, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
+module.exports = { sha, normBrand, normRef, canonRef, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
