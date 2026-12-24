@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 REF="${1:?reference, e.g. 126500LN}"; MODE="${2:-report}"
 export GCLOUD_PROJECT=watchout-84874
-export GOOGLE_APPLICATION_CREDENTIALS="$CLOUDSDK_CONFIG/application_default_credentials.json"
+ADC="${CLOUDSDK_CONFIG:-}/application_default_credentials.json"; if [ -f "$ADC" ]; then export GOOGLE_APPLICATION_CREDENTIALS="$ADC"; fi
 ARGS=""
 if [ -f "scripts/dial-$REF.json" ]; then ARGS=$(node -e "const m=require('./scripts/dial-$REF.json');console.log(Object.entries(m).map(([k,v])=>k+'='+v).join(' '))"); fi
 if [ "$MODE" = apply ]; then node scripts/split-dial.js --apply "$REF" $ARGS; else node scripts/split-dial.js "$REF" $ARGS; fi
