@@ -54,7 +54,7 @@ const call = async (body, key = 'secret') => {
       post({ groupId: 'rolexwatch', postId: '9', listingPrice: 107000, postedAt: '2026-11-25T06:00:00Z', text: '再出 126610LN' }), // re-post in another group
       post({ postId: '2', listingPrice: '44.5萬', authorId: 'u2', text: '台北面交' }),
       post({ postId: '3', listingPrice: 'PM', authorId: 'u3' }),
-      post({ postId: '4', brand: '勞力士', model: '126500 ln', modelName: 'Daytona', listingPrice: 230000, currency: 'HKD', currencyEvidence: 'text', authorId: 'u4', condition: '全新未戴' })
+      post({ postId: '4', brand: '勞力士', model: '126500 ln', dial: '白面', modelName: 'Daytona', listingPrice: 230000, currency: 'HKD', currencyEvidence: 'text', authorId: 'u4', condition: '全新未戴' })
     ],
     news: [{ title: 'Test news', url: 'https://example.com/a', sourceName: 'Ex' }]
   });
@@ -67,12 +67,21 @@ const call = async (body, key = 'secret') => {
   assert.strictEqual(tw.currency, 'TWD'); assert.strictEqual(tw.market, 'tw'); assert.strictEqual(tw.priceHKD, Math.round(445000 / 4.12));
   assert.strictEqual(tw.originalPrice, 371000);
   assert.strictEqual(store.get('listings/rolexwatch_9').duplicateOf, '28watcheshk_1');
-  const day = store.get('models/126500LN');
+  const day = store.get('models/126500LN-WHT');
   assert.strictEqual(day.brand, 'Rolex'); assert.strictEqual(day.photoLicense, 'CC BY-SA 4.0'); assert.strictEqual(day.photoCredit, 'Someone');
   assert.strictEqual(store.get('listings/28watcheshk_4').condition, '全新');
   const st = store.get('models/126610LN').stats;
   assert.ok(st.hk.n === 1 && st.tw.n === 1, JSON.stringify(st)); // re-post not counted
   assert.strictEqual(store.get('fxRates/2026-11').hkdToTwd, 4.12);
   assert.ok(!('rawText' in tw) && store.get('listingPrivate/28watcheshk_2').rawText === '台北面交');
+  // 126500LN: no dial -> refused; stored-without-dial post re-sent with a dial -> moved
+  store.set('models/126500LN-BLK', { brand: 'Rolex', name: 'Cosmograph Daytona 黑面', photoChecked: true });
+  store.set('listings/g_old', { model: '126500LN', brand: 'Rolex', productionYear: 2024, priceHKD: 200000, market: 'hk', referenceMonth: '2026-12', duplicateOf: null });
+  const r2 = await call({ listings: [
+    { groupId: 'g', postId: 'new1', brand: 'Rolex', model: '126500LN', listingPrice: 'HK$200000', authorId: 'z', postedAt: '2026-12-20T06:00:00Z' },
+    { groupId: 'g', postId: 'old', brand: 'Rolex', model: '126500LN', dial: '黑面', listingPrice: 'HK$200000', authorId: 'z', postedAt: '2026-12-20T06:00:00Z' } ] });
+  assert.deepStrictEqual(r2.out.skipped.map(s => s.reason), ['dial unknown: send dial 黑面 or 白面']);
+  assert.strictEqual(r2.out.moved, 1);
+  assert.strictEqual(store.get('listings/g_old').model, '126500LN-BLK'); assert.strictEqual(store.get('listings/g_old').dial, '黑面');
   console.log('ingest test passed', JSON.stringify(r.out));
 })().catch(e => { console.error(e); process.exit(1); });

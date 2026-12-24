@@ -34,6 +34,8 @@ const DIAL_MODELS = {
   '116500LN': { '黑面': '116500LN-BLK', '白面': '116500LN-WHT' },
   '126500LN': { '黑面': '126500LN-BLK', '白面': '126500LN-WHT' }
 };
+// For these, a listing without a known dial is not stored (the uploader must send 黑面 or 白面).
+const DIAL_REQUIRED = new Set(['126500LN']);
 function splitByDial(ref, dial) { const d = DIAL_MODELS[ref]; return d && d[dial] ? d[dial] : ref; }
 function canonRef(raw) {
   let r = normRef(raw), dial = null;
@@ -122,4 +124,4 @@ const median = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x
 const monthOf = d => { const t = new Date(new Date(d).getTime() + 8 * 36e5); return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}`; }; // HK/TW time
 const monthsAgo = (n, now = new Date()) => monthOf(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - n, 15)));
 
-module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };
+module.exports = { sha, normBrand, normRef, canonRef, dialFromText, splitByDial, DIAL_MODELS, DIAL_REQUIRED, normCondition, normAccessories, parsePrice, inferCurrency, isRepost, median, monthOf, monthsAgo };

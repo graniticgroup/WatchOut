@@ -73,11 +73,21 @@ async function ingestListing(x) {
   if (!groupId || !postId) return { skip: 'missing groupId/postId' };
   const id = `${groupId}_${postId}`;
   const ref = db.doc(`listings/${id}`);
-  if ((await ref.get()).exists) return { skip: 'already stored' };
-
   const brand = P.normBrand(x.brand), cr = P.canonRef(x.model);
   const dial = cr.dial || (x.dial ? P.dialFromText(x.dial) || String(x.dial).slice(0, 20) : null) || P.dialFromText(x.text);
   const model = P.splitByDial(cr.ref, dial);
+  const existing = await ref.get();
+  if (existing.exists) {
+    // A post first stored without a dial, now re-sent with one: move it to the black / white model.
+    const e = existing.data();
+    if (P.DIAL_MODELS[e.model] && model !== e.model && Object.values(P.DIAL_MODELS[e.model]).includes(model)) {
+      const m = await ensureModel(model, brand || e.brand, x.modelName, e.productionYear);
+      await ref.update({ model, modelName: m.name, dial });
+      return { ok: true, model, moved: true };
+    }
+    return { skip: 'already stored' };
+  }
+  if (P.DIAL_REQUIRED.has(model)) return { skip: 'dial unknown: send dial 黑面 or 白面' };
   const price = P.parsePrice(x.listingPrice);
   if (!brand || !model) return { skip: 'no brand/model' };
   if (!price) return { skip: 'no price' };
@@ -145,7 +155,7 @@ exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeou
   for (const x of listings) {
     try {
       const r = await ingestListing(x);
-      if (r.ok) { out.written++; if (r.duplicate) out.duplicates++; touched.add(r.model); }
+      if (r.ok) { if (r.moved) out.moved = (out.moved || 0) + 1; else out.written++; if (r.duplicate) out.duplicates++; touched.add(r.model); }
       else out.skipped.push({ postId: x.postId, reason: r.skip });
     } catch (e) { console.error(e); out.skipped.push({ postId: x.postId, reason: 'error: ' + e.message }); }
   }
