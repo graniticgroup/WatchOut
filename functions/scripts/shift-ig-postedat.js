@@ -10,8 +10,16 @@ const db = getFirestore();
 const apply = process.argv.includes('--apply');
 const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:00Z'), SHIFT = 16 * 3600e3;
 (async () => {
-  const snap = await db.collection('listings').where('createdAt', '>=', Timestamp.fromDate(FROM)).where('createdAt', '<', Timestamp.fromDate(TO)).get();
-  const rows = snap.docs.filter(d => d.id.startsWith('instagram') && !d.data().postedAtShiftH);
+  // Instagram listing ids start with "instagram": read them in pages of 500 by id, keep those uploaded on 2026-12-17 HK time.
+  const docs = []; let last = null;
+  for (;;) {
+    let q = db.collection('listings').orderBy('__name__').startAt('instagram').endBefore('instagrao').limit(500);
+    if (last) q = q.startAfter(last);
+    const s = await q.get(); if (!s.size) break;
+    docs.push(...s.docs); last = s.docs[s.docs.length - 1]; process.stdout.write(`read ${docs.length}\r`);
+  }
+  const inDay = d => { const c = d.data().createdAt; const t = c && c.toDate ? c.toDate() : null; return t && t >= FROM && t < TO; };
+  const rows = docs.filter(d => inDay(d) && !d.data().postedAtShiftH);
   let monthChanged = 0; const models = new Set(); const upd = [];
   for (const d of rows) {
     const x = d.data(), t = new Date(new Date(x.postedAt).getTime() + SHIFT), rm = P.monthOf(t);
