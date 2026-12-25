@@ -189,7 +189,7 @@ async function adminShiftIg(apply) {
 
 exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeoutSeconds: 300, memory: '512MiB', cors: false }, async (req, res) => {
   // GET ?pending=1 (with x-api-key): posts waiting for a dial colour or a full reference, for the uploader to re-check.
-  if (req.method === 'GET' && req.query.pending) {
+  if (req.method === 'GET' && req.query && req.query.pending) {
     if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });
     const pools = [...P.HIDDEN_POOLS], out = [];
     for (let i = 0; i < pools.length; i += 10) {
@@ -206,7 +206,7 @@ exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeou
     return res.json({ count: items.length, items });
   }
   // POST ?admin=shift-ig | refresh-all (with x-api-key): maintenance jobs that need fast database access.
-  if (req.method === 'POST' && req.query.admin) {
+  if (req.method === 'POST' && req.query && req.query.admin) {
     if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });
     if (req.query.admin === 'shift-ig') return res.json(await adminShiftIg(req.query.apply === '1'));
     if (req.query.admin === 'refresh-all') return res.json(await adminRefreshAll());
