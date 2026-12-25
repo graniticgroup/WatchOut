@@ -100,7 +100,7 @@ const retH = m => st.mk === 'hk' ? m.hk : (m.tw ? m.tw / FX : 0);
 const med = a => { if (!a.length) return 0; const b = [...a].sort((x, y) => x - y), h = b.length >> 1; return b.length % 2 ? b[h] : (b[h - 1] + b[h]) / 2; };
 const pct = v => (v >= 0 ? '+' : '') + v.toFixed(0) + '%';
 const drawn = m => `<svg viewBox="0 0 100 140" aria-hidden="true"><rect x="34" y="0" width="32" height="40" rx="5" fill="#b9bec3"/><rect x="34" y="100" width="32" height="40" rx="5" fill="#b9bec3"/><circle cx="50" cy="70" r="38" fill="#c9cdd1"/><circle cx="50" cy="70" r="34" fill="#2a2f33"/><circle cx="50" cy="70" r="27" fill="#15181a"/><g stroke="#eee" stroke-linecap="round"><line x1="50" y1="70" x2="50" y2="52" stroke-width="3"/><line x1="50" y1="70" x2="63" y2="76" stroke-width="2.4"/></g><circle cx="50" cy="70" r="2.4" fill="#d8b04a"/></svg>`;
-const pic = m => m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.brand + ' ' + m.name)}" loading="lazy" referrerpolicy="no-referrer" title="${esc('相片：' + [m.credit, m.license].filter(Boolean).join(' · '))}">` : drawn(m);
+const pic = m => m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.brand + ' ' + m.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" title="${esc('相片：' + [m.credit, m.license].filter(Boolean).join(' · '))}">` : drawn(m);
 function stats(m) {
   if (LIVE && m.stats) { const s = m.stats[st.mk] || {}; const md = val(s.median || 0), r = val(retH(m)); return { md, prem: md && r ? (md / r - 1) * 100 : null, n: s.n || 0 }; }
   const a = DATA.filter(d => d.m === m.id && d.mk === st.mk && d.mi >= 9).map(d => val(d.hkd)), md = med(a), r = val(retH(m));

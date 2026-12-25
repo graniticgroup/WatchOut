@@ -1,4 +1,526 @@
 {
+ "28600": {
+  "brand": "Tudor",
+  "url": "https://media.tudorwatch.com/image/upload/q_auto/f_auto/t_tdr-cover-gallery/c_limit,w_3840/v1/tudorwatch/model-assets/ambiance/tudor-m28600-0005",
+  "credit": "Tudor（官方圖片）",
+  "page": ""
+ },
+ "52508": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m52508-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": ""
+ },
+ "103297": {
+  "brand": "Bvlgari",
+  "url": "https://media.bulgari.com/image/upload/c_fill,h_851,w_1090/q_auto/f_auto/1241688.png",
+  "credit": "Bvlgari（官方圖片）",
+  "page": "https://www.bulgari.com/en-gb/product/103297"
+ },
+ "103368": {
+  "brand": "Bvlgari",
+  "url": "https://media.bulgari.com/image/upload/c_fill,h_851,w_1090/q_auto/f_auto/1243623.png",
+  "credit": "Bvlgari（官方圖片）",
+  "page": "https://www.bulgari.com/en-hk/watches/mens-2/octo-finissimo-watch-black-103368"
+ },
+ "103762": {
+  "brand": "Bvlgari",
+  "url": "https://media.bulgari.com/image/upload/c_fill,h_851,w_1090/q_auto/f_auto/1660086.png",
+  "credit": "Bvlgari（官方圖片）",
+  "page": "https://www.bulgari.com/en-us/product/103762"
+ },
+ "103829": {
+  "brand": "Bvlgari",
+  "url": "https://media.bulgari.com/image/upload/c_fill,h_851,w_1090/q_auto/f_auto/1484551.png",
+  "credit": "Bvlgari（官方圖片）",
+  "page": "https://www.bulgari.com/en-us/watches/mens/octo-roma-watch-steel-blue-103829"
+ },
+ "103856": {
+  "brand": "Bvlgari",
+  "url": "https://media.bulgari.com/image/upload/c_fill,h_851,w_1090/q_auto/f_auto/1478527.png",
+  "credit": "Bvlgari（官方圖片）",
+  "page": "https://www.bulgari.com/en-gb/product/103856"
+ },
+ "124060": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m124060-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m124060-0001"
+ },
+ "124200": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m124200-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m124200-0001"
+ },
+ "124270": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m124270-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/explorer/m124270-0001"
+ },
+ "124273": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m124273-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m124273-0001"
+ },
+ "124300": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2024/upright-c/m124300-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/oyster-perpetual/m124300-0001"
+ },
+ "126000": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126000-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/oyster-perpetual/m126000-0001"
+ },
+ "126067": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126067-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/oyster-perpetual/m126067-0002"
+ },
+ "126200": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126200-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126200-0001"
+ },
+ "126201": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126201-0013",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126201-0013"
+ },
+ "126203": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126203-0015",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126203-0015"
+ },
+ "126231": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126231-0013",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126231-0013"
+ },
+ "126233": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126233-0015",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126233-0015"
+ },
+ "126234": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126234-0013",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126234-0013"
+ },
+ "126284": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126284rbr-0019",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126284rbr-0019"
+ },
+ "126300": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126300-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126300-0001"
+ },
+ "126301": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126301-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m126301-0001"
+ },
+ "126303": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126303-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126303-0001"
+ },
+ "126331": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126331-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126331-0001"
+ },
+ "126333": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126333-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126333-0001"
+ },
+ "126334": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126334-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126334-0001"
+ },
+ "126503": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126503-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126503-0001"
+ },
+ "126505": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126505-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126505-0001"
+ },
+ "126506": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126506-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126506-0001"
+ },
+ "126508": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126508-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126508-0001"
+ },
+ "126509": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126509-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126509-0001"
+ },
+ "126600": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126600-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126600-0002"
+ },
+ "126603": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126603-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126603-0001"
+ },
+ "126610": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126610ln-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126610ln-0001"
+ },
+ "126613": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126613lb-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126613lb-0002"
+ },
+ "126618": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126618lb-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126618lb-0002"
+ },
+ "126621": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126621-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126621-0001"
+ },
+ "126622": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126622-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126622-0001"
+ },
+ "126655": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126655-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126655-0002"
+ },
+ "126710": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126710blnr-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/gmt-master-ii/m126710blnr-0002"
+ },
+ "126900": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126900-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/air-king/m126900-0001"
+ },
+ "127234": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127234-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m127234-0001"
+ },
+ "127235": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127235-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m127235-0001"
+ },
+ "127236": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127236-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m127236-0001"
+ },
+ "127334": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127334-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m127334-0001"
+ },
+ "127335": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127335-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": ""
+ },
+ "127336": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m127336-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m127336-0001"
+ },
+ "128235": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128235-0009",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128235-0009"
+ },
+ "128238": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128238-0008",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128238-0008"
+ },
+ "128239": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128239-0005",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128239-0005"
+ },
+ "134300": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m134300-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/oyster-perpetual/m134300-0001"
+ },
+ "136660": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m136660-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sea-dweller/m136660-0005"
+ },
+ "224270": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m224270-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/explorer/m224270-0001"
+ },
+ "226570": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226570-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/explorer-ii/m226570-0001"
+ },
+ "226627": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226627-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/yacht-master/m226627-0001"
+ },
+ "226658": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226658-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/yacht-master/m226658-0001"
+ },
+ "226659": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226659-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/yacht-master/m226659-0002"
+ },
+ "228235": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228235-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m228235-0001"
+ },
+ "228238": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228238-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m228238-0002"
+ },
+ "228239": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228239-0003",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m228239-0003"
+ },
+ "268621": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m268621-0003",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/yacht-master/m268621-0003"
+ },
+ "268622": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m268622-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m268622-0002"
+ },
+ "268655": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m268655-0017",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/yacht-master/m268655-0017"
+ },
+ "276200": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m276200-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/oyster-perpetual/m276200-0001"
+ },
+ "277200": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m277200-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m277200-0001"
+ },
+ "278240": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278240-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278240-0001"
+ },
+ "278241": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278241-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278241-0001"
+ },
+ "278243": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278243-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m278243-0001"
+ },
+ "278271": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278271-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278271-0001"
+ },
+ "278273": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278273-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278273-0001"
+ },
+ "278274": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278274-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278274-0001"
+ },
+ "278275": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278275-0027",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278275-0027"
+ },
+ "278344": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278344rbr-0007",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278344rbr-0007"
+ },
+ "279160": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279160-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279160-0001"
+ },
+ "279161": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279161-0003",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279161-0003"
+ },
+ "279171": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279171-0009",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279171-0009"
+ },
+ "279173": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279173-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279173-0001"
+ },
+ "279174": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279174-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279174-0001"
+ },
+ "279175": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279175-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279175-0002"
+ },
+ "336235": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336235-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336235-0002"
+ },
+ "336238": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336238-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m336238-0001"
+ },
+ "336239": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336239-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336239-0002"
+ },
+ "336933": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336933-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336933-0001"
+ },
+ "336934": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336934-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336934-0001"
+ },
+ "336935": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336935-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336935-0001"
+ },
+ "336938": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m336938-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sky-dweller/m336938-0001"
+ },
  "116500LN": {
   "brand": "Rolex",
   "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRNEMOSG8jsAg7BAwvFKBGzGtWTFbg-ZuuxuZeguJQ8Q&s=10",
@@ -257,5 +779,521 @@
   "brand": "Tudor",
   "url": "https://media.tudorwatch.com/image/upload/q_auto/f_auto/t_tdr-cover-watch/c_limit,w_800/v1/catalogue/0yi5ee8b69yh3/upright-cb-with-drop-shadow/tudor-m79830rb-0001",
   "page": "https://www.tudorwatch.com/en/watches/black-bay-gmt/m79830rb-0001"
+ },
+ "126334-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126334-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126334-0005"
+ },
+ "126710BLRO": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126710blro-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/gmt-master-ii/m126710blro-0001"
+ },
+ "126508-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126508-0003",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126508-0003"
+ },
+ "126503-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126503-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126503-0002"
+ },
+ "228235-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228235-0004",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m228235-0004"
+ },
+ "226570-WHT": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226570-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/explorer-ii/m226570-0001"
+ },
+ "226570-BLK": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m226570-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/explorer-ii/m226570-0002"
+ },
+ "126518LN-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126518ln-0006",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126518ln-0006"
+ },
+ "228238-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228238-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m228238-0005"
+ },
+ "126515LN-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126515ln-0004",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126515ln-0004"
+ },
+ "126505-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126505-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126505-0002"
+ },
+ "126331-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126331-0003",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126331-0003"
+ },
+ "278274-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278274-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278274-0005"
+ },
+ "126333-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126333-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126333-0005"
+ },
+ "126655-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126655-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126655-0005"
+ },
+ "5267-200A-DIA": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/206852/51882",
+  "credit": "Patek Philippe official（官方圖片）",
+  "page": "https://www.patek.com/en/collection/aquanaut/5267-200a-011"
+ },
+ "126506-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126506-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126506-0002"
+ },
+ "126519LN-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126519ln-0004",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126519ln-0004"
+ },
+ "128238-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128238-0008",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128238-0008"
+ },
+ "15412BC": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak/15412bc-to-1220bc-01/img_15412BC.TO.1220BC.01.jpg.transform.apfw.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": "https://www.audemarspiguet.com/zh-hant/watch-collection/royal-oak/15412BC.TO.1220BC.01"
+ },
+ "15412BC-DIA": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak/15412bc-to-1220bc-01/img_15412BC.TO.1220BC.01.jpg.transform.apfw.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": "https://www.audemarspiguet.com/zh-hant/watch-collection/royal-oak/15412BC.TO.1220BC.01"
+ },
+ "126719BLRO": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126719blro-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/gmt-master-ii/m126719blro-0002"
+ },
+ "126301-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126301-0003",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/watches/m126301-0003"
+ },
+ "126509-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126509-0002",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m126509-0002"
+ },
+ "5168G": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/221063/51882",
+  "credit": "Patek Philippe official（官方圖片）",
+  "page": "https://www.patek.com/en/collection/aquanaut/5168g-001"
+ },
+ "136660DB": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m136660-0005",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/sea-dweller/m136660-0005"
+ },
+ "278343RBR-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278343rbr-0001",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278343rbr-0001"
+ },
+ "279171-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279171-0003",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279171-0003"
+ },
+ "77410OR": {
+  "brand": "Audemars Piguet",
+  "url": "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/car1_77410OR.OO.A825CR.01?size=1920,0&fmt=avif-alpha&dpr=off",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "279458RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m279458rbr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m279458rbr-0001"
+ },
+ "126619LB": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126619lb-0003",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/submariner/m126619lb-0003"
+ },
+ "26393CR": {
+  "brand": "Audemars Piguet",
+  "url": "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/26393CR.OO.A002CR.01_slide2?size=1920,0&fmt=avif-alpha&dpr=off",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "IW389105": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw389105-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "IW377714": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw377714-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/asset/556536/iw377714-front"
+ },
+ "26420RO": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak-offshore/26420ro-oo-a002ca-01/s0_26420RO.OO.A002CA.01.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "278381RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278381rbr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278381rbr-0001"
+ },
+ "Q1368430": {
+  "brand": "Jaeger-LeCoultre",
+  "url": "https://img.jaeger-lecoultre.com/product-card-3/feda2d4cfa9d81aecca13ab79693bfcf5a925c72.jpg",
+  "credit": "Jaeger-LeCoultre（官方圖片）",
+  "page": "https://www.jaeger-lecoultre.com/hk-en/watches/master-ultra-thin/master-ultra-thin-moon-stainless-steel-q1368430"
+ },
+ "Q9088180": {
+  "brand": "Jaeger-LeCoultre",
+  "url": "https://img.jaeger-lecoultre.com/product-card-3/c1fdc4ee6774392ff4a0dcea235553d0128f4a13.jpg",
+  "credit": "Jaeger-LeCoultre（官方圖片）",
+  "page": "https://www.jaeger-lecoultre.com/hk-en/watches/polaris/polaris-perpetual-calendar-stainless-steel-q9088180"
+ },
+ "278383RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278383rbr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/cosmograph-daytona/m278383rbr-0001"
+ },
+ "26715OR": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak/26715or-oo-1356or-01/car2_26715OR.OO.1356OR.01.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "26393NB": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/code-11-59-first-fragment/26393nb-oo-a002ca-01/8SF_26393NB.OO.A002CA.01.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "278344RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278344rbr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278344rbr-0001"
+ },
+ "26393OR": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/code-11-59-first-fragment/26393or-oo-a027kb-01/car1_26393OR.OO.A027KB.01.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "Q3988481": {
+  "brand": "Jaeger-LeCoultre",
+  "url": "https://img.jaeger-lecoultre.com/product-card-3/5e61014d85f968fd76bd06f56a17f75c88f9fb92.jpg",
+  "credit": "Jaeger-LeCoultre（官方圖片）",
+  "page": "https://www.jaeger-lecoultre.com/ae-en/watches/reverso/reverso-tribute/reverso-tribute-duoface-small-seconds-q3988481"
+ },
+ "126284RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126284rbr-0005",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126284rbr-0005"
+ },
+ "5227J": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/202400/51887",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": "https://www.patek.com/collection/calatrava/5227j-001"
+ },
+ "126729VTNR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126729vtnr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/gmt-master-ii/m126729vtnr-0001"
+ },
+ "15550BA": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak/15550ba-oo-1356ba-02/car1_v2_15550BA.OO.1356BA.02.jpg.transform.apcarouselv.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": "https://www.chronolume.page/article/audemars-piguet-royal-oak-1017-alyx-15550ba-2023"
+ },
+ "IW500712": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw500712.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "26393ST": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/code-11-59-first-fragment/26393st-oo-a348kb-01/car2_26393ST.OO.A348KB.01.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "26240BA": {
+  "brand": "Audemars Piguet",
+  "url": "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/watch-1032?size=1200,0&fmt=png-alpha&dpr=off",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/26240BA.OO.1320BA.02"
+ },
+ "5905-1A": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/202198/51887",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": ""
+ },
+ "26239OR": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak/26239or-oo-d821cr-01/26239OR.OO.D821CR.jpg.transform.apfw.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "126281RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126281rbr-0001",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126281rbr-0001"
+ },
+ "IW389106": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw389106-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "128348RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128348rbr-0005",
+  "credit": "Rolex（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128348rbr-0005"
+ },
+ "5205G": {
+  "brand": "Patek Philippe",
+  "url": "https://static.patek.com/images/articles/thumbs/twitter/5205G_013.jpg",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": ""
+ },
+ "7010G": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/263292/51887",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": "https://www.patek.com/en/collection/nautilus/7010G-013"
+ },
+ "7010G-DIA": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/263292/51887",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": "https://www.patek.com/en/collection/nautilus/7010G-013"
+ },
+ "4946R": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/262946/51887",
+  "credit": "Patek Philippe（官方圖片）",
+  "page": "https://www.patek.com/en/collection/complications/4946R-001"
+ },
+ "26420TI": {
+  "brand": "Audemars Piguet",
+  "url": "https://www.audemarspiguet.com/content/dam/ap/com/fragments/royal-oak-offshore/26420ti-oo-a027ca-01/s1_26420TI.OO.A027CA.01_v2.jpg.transform.apcarouselh.jpg",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "228345RBR": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m228345rbr-0002",
+  "credit": "Rolex（官方圖片）",
+  "page": ""
+ },
+ "IW371446": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw371446-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "IW328202": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw328202-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "IW328201": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw328201-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "26393BC": {
+  "brand": "Audemars Piguet",
+  "url": "https://dynamicmedia.audemarspiguet.com/is/image/audemarspiguet/s3_26393BC.OO.A002KB.01?size=1920,0&fmt=avif-alpha&dpr=off",
+  "credit": "Audemars Piguet（官方圖片）",
+  "page": ""
+ },
+ "IW388106": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw388106-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "278275-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278275-0009",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278275-0009"
+ },
+ "278344-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m278344rbr-0007",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m278344rbr-0007"
+ },
+ "210.32.42.20.01.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422001001-bd73d9.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/en-au/watch-omega-seamaster-diver-300m-co-axial-master-chronometer-42-mm-21032422001001"
+ },
+ "5610-1P": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/446362/51882",
+  "credit": "Patek Philippe official（官方圖片）",
+  "page": "https://www.patek.com/en/collection/nautilus/5610-1p-001"
+ },
+ "IW377903": {
+  "brand": "IWC",
+  "url": "https://content.presspage.com/uploads/1859/1920_iw377903-front.jpg",
+  "credit": "IWC Press (official)（官方圖片）",
+  "page": "https://press.iwc.com/"
+ },
+ "131.58.29.20.60.002": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-constellation-co-axial-master-chronometer-29-mm-13158292060002-5ad7ba.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/es/watch-omega-constellation-co-axial-master-chronometer-29-mm-13158292060002"
+ },
+ "131.58.29.20.60.002-DIA": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-constellation-co-axial-master-chronometer-29-mm-13158292060002-5ad7ba.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/es/watch-omega-constellation-co-axial-master-chronometer-29-mm-13158292060002"
+ },
+ "220.10.41.21.02.002": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-small-seconds-41-mm-22010412102002-6012b7.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/proxy-cn/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-small-seconds-41-mm-22010412102002"
+ },
+ "331.20.42.51.02.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-speedmaster-_57-co-axial-chronometer-chronograph-41-5-mm-33120425102001-1d5956.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/de-de/watch-omega-speedmaster-57-co-axial-chronometer-chronograph-41-5-mm-33120425102001"
+ },
+ "212.30.36.20.01.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-seamaster-diver-300m-co-axial-chronometer-36-25_mm-21230362001001-93f169.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/it-it/watch-omega-seamaster-diver-300m-co-axial-chronometer-36-25-mm-21230362001001"
+ },
+ "232.32.42.21.01.003": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-seamaster-planet-ocean-600m-omega-co-axial-42_mm-23232422101003-1e4e8d.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/ru/watch-omega-seamaster-planet-ocean-600m-omega-co-axial-42-mm-23232422101003"
+ },
+ "128235-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m128235-0009",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/day-date/m128235-0009"
+ },
+ "Q9068670": {
+  "brand": "Jaeger-LeCoultre",
+  "url": "https://img.jaeger-lecoultre.com/product-grid-hero-4/ce5dc7934a9105a51c9a44cebf9df8718d906462.jpg",
+  "credit": "Jaeger-LeCoultre official（官方圖片）",
+  "page": "https://www.jaeger-lecoultre.com/hk-en/watches/polaris/polaris-date-stainless-steel-q9068670"
+ },
+ "311.92.44.51.01.003": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-speedmaster-dark-side-of-the-moon-co-axial-chronometer-chronograph-44-25-mm-31192445101003-aaa5c0.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/proxy-cn/watch-omega-speedmaster-dark-side-of-the-moon-co-axial-chronometer-chronograph-44-25-mm-31192445101003"
+ },
+ "324.30.38.50.04.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32430385004001-5265ca.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/en-au/watch-omega-speedmaster-38-co-axial-chronometer-chronograph-38-mm-32430385004001"
+ },
+ "5840P": {
+  "brand": "Patek Philippe",
+  "url": "https://patek-res.cloudinary.com/media/428604/51882",
+  "credit": "Patek Philippe official（官方圖片）",
+  "page": "https://www.patek.com/en/collection/cubitus/5840p-001"
+ },
+ "123.20.35.20.06.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-constellation-co-axial-chronometer-35-mm-12320352006001-5a849a.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com/fr-fr/watch-omega-constellation-co-axial-chronometer-35-mm-12320352006001"
+ },
+ "220.12.43.22.03.001": {
+  "brand": "Omega",
+  "url": "https://www.omegawatches.cn/media/catalog/product/o/m/omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22012432203001-e80481.png",
+  "credit": "Omega official (omegawatches.cn)（官方圖片）",
+  "page": "https://www.omegawatches.com.hk/en-hk/watch-omega-seamaster-aqua-terra-150m-co-axial-master-chronometer-gmt-worldtimer-43-mm-22012432203001"
+ },
+ "126284-DIA": {
+  "brand": "Rolex",
+  "url": "https://media.rolex.com/image/upload/q_auto/f_auto/t_v7-majesty/c_limit,w_1200/v1/catalogue/2026/upright-c/m126284rbr-0019",
+  "credit": "Rolex official（官方圖片）",
+  "page": "https://www.rolex.com/watches/datejust/m126284rbr-0019"
  }
 }
