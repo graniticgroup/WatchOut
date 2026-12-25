@@ -31,4 +31,5 @@ const db = getFirestore();
   if (k) await w.commit();
   const pools = [...P.HIDDEN_POOLS].map(p => `${p}:${(by[p] || []).length}`).join(' ');
   console.log(`STATS_DONE for ${n} models; hidden pools ${pools}`);
+  process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
