@@ -64,7 +64,7 @@ async function refresh(id) {
         if (o.price && x.listingPrice && Number(o.price) !== Number(x.listingPrice)) { u.listingPrice = Number(o.price); u.priceHKD = Math.round(x.priceHKD * Number(o.price) / Number(x.listingPrice)); }
       }
       if (!Object.keys(u).length) { t(`${o.src} ${o.op} no change`); continue; }
-      if (u.model) { touched.add(x.model); touched.add(u.model); if (!models.has(u.model)) newModels.set(u.model, u.brand || x.brand); u.mergedFrom = x.mergedFrom || x.model; }
+      if (u.model) { touched.add(x.model); touched.add(u.model); if (!models.has(u.model) && !P.HIDDEN_POOLS.has(u.model)) newModels.set(u.model, u.brand || x.brand); u.mergedFrom = x.mergedFrom || x.model; }
       else if (u.priceHKD) touched.add(x.model);
       writes.push(['update', ref, u]); t(`${o.src} ${o.op} change${u.model ? ' (model ' + x.model + '→' + u.model + ')' : ''}`.replace(/\(model .*\)/, '(moves model)'));
     }
