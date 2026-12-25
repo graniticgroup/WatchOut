@@ -10,6 +10,7 @@ const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const P = require('../lib/parse');
 initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'watchout-84874' });
 const db = getFirestore();
+db.settings({ preferRest: true });   // plain HTTPS: long gRPC streams stall in Cloud Shell
 const apply = process.argv.includes('--apply'), hideOnly = process.argv.includes('--hide');
 const TAG = { DIA: '鑽面', BLK: '黑面', WHT: '白面' };
 

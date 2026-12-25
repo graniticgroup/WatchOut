@@ -7,6 +7,7 @@ const { getFirestore, FieldValue, Timestamp } = require('firebase-admin/firestor
 const P = require('../lib/parse');
 initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'watchout-84874' });
 const db = getFirestore();
+db.settings({ preferRest: true });   // plain HTTPS: long gRPC streams stall in Cloud Shell
 const apply = process.argv.includes('--apply');
 const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:00Z'), SHIFT = 16 * 3600e3;
 (async () => {

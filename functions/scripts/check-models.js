@@ -6,6 +6,7 @@ const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const P = require('../lib/parse');
 initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'watchout-84874' });
 const db = getFirestore();
+db.settings({ preferRest: true });   // plain HTTPS: long gRPC streams stall in Cloud Shell
 (async () => {
   const models = new Set((await db.collection('models').select().get()).docs.map(d => d.id));
   const ls = await db.collection('listings').select('model', 'market', 'duplicateOf', 'referenceMonth', 'priceHKD', 'condition').get();

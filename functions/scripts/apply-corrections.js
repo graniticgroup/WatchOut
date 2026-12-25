@@ -10,6 +10,7 @@ const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const P = require('../lib/parse');
 initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'watchout-84874' });
 const db = getFirestore();
+db.settings({ preferRest: true });   // plain HTTPS: long gRPC streams stall in Cloud Shell
 const apply = process.argv.includes('--apply');
 const ops = require(require('path').resolve(process.argv.find(a => a.endsWith('.json'))));
 const MODEL_NAMES = { '209429': 'Happy Diamonds', '278477': 'Happy Diamonds' };   // B3 collection names
