@@ -153,6 +153,40 @@ async function ingestNews(n) {
   return true;
 }
 
+// ---------- maintenance jobs ----------
+function statsOf(rows) {
+  const since = P.monthsAgo(2), since12 = P.monthsAgo(11), stats = {};
+  for (const mk of ['hk', 'tw']) {
+    const r = rows.filter(d => d.market === mk && !d.duplicateOf && d.referenceMonth >= since12), rec = r.filter(d => d.referenceMonth >= since);
+    stats[mk] = { n: r.length, median: P.median(rec.map(d => d.priceHKD)), newMedian: P.median(rec.filter(d => d.condition === '全新').map(d => d.priceHKD)),
+      usedMedian: P.median(rec.filter(d => d.condition !== '全新').map(d => d.priceHKD)) };
+  }
+  return stats;
+}
+async function adminRefreshAll() {
+  const models = (await db.collection('models').select().get()).docs.map(d => d.id);
+  const ls = await db.collection('listings').select('model', 'market', 'duplicateOf', 'referenceMonth', 'priceHKD', 'condition').get();
+  const by = {}; for (const d of ls.docs) { const x = d.data(); (by[x.model] ||= []).push(x); }
+  let w = db.batch(), k = 0;
+  for (const id of models) { w.update(db.doc(`models/${id}`), { stats: statsOf(by[id] || []), statsAt: FieldValue.serverTimestamp() }); if (++k % 400 === 0) { await w.commit(); w = db.batch(); } }
+  await w.commit();
+  return { ok: true, models: models.length, listings: ls.size };
+}
+// Muse handover 2026-12-25: first Instagram scrape (uploaded 2026-12-17 HK) has postedAt 16 h early.
+async function adminShiftIg(apply) {
+  const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:00Z'), SHIFT = 16 * 3600e3;
+  const s = await db.collection('listings').orderBy('__name__').startAt('instagram').endBefore('instagrao').select('createdAt', 'postedAt', 'referenceMonth', 'model', 'postedAtShiftH').get();
+  const rows = s.docs.filter(d => { const c = d.data().createdAt; const t = c && c.toDate ? c.toDate() : null; return t && t >= FROM && t < TO && !d.data().postedAtShiftH; });
+  let monthChanged = 0; const upd = [];
+  for (const d of rows) {
+    const x = d.data(), t = new Date(new Date(x.postedAt).getTime() + SHIFT), rm = P.monthOf(t);
+    if (rm !== x.referenceMonth) monthChanged++;
+    upd.push([d.ref, { postedAt: t.toISOString(), referenceMonth: rm, postedAtShiftH: 16 }]);
+  }
+  if (apply) for (let i = 0; i < upd.length; i += 400) { const b = db.batch(); for (const [r, u] of upd.slice(i, i + 400)) b.update(r, u); await b.commit(); }
+  return { ok: true, instagramListings: s.size, toShift: rows.length, monthChanged, applied: !!apply };
+}
+
 exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeoutSeconds: 300, memory: '512MiB', cors: false }, async (req, res) => {
   // GET ?pending=1 (with x-api-key): posts waiting for a dial colour or a full reference, for the uploader to re-check.
   if (req.method === 'GET' && req.query.pending) {
@@ -170,6 +204,13 @@ exports.ingest = onRequest({ region: 'asia-east2', secrets: [INGEST_KEY], timeou
         send: P.AMBIGUOUS_REFS[x.model] ? 'model' : 'dial', choices, sameWatchAs: x.duplicateOf || null, postUrl: p.url || '' };
     }).sort((a, b) => a.currentModel.localeCompare(b.currentModel) || a.groupId.localeCompare(b.groupId));
     return res.json({ count: items.length, items });
+  }
+  // POST ?admin=shift-ig | refresh-all (with x-api-key): maintenance jobs that need fast database access.
+  if (req.method === 'POST' && req.query.admin) {
+    if (req.get('x-api-key') !== INGEST_KEY.value()) return res.status(401).json({ error: 'bad key' });
+    if (req.query.admin === 'shift-ig') return res.json(await adminShiftIg(req.query.apply === '1'));
+    if (req.query.admin === 'refresh-all') return res.json(await adminRefreshAll());
+    return res.status(400).json({ error: 'unknown admin job' });
   }
   if (req.method === 'GET') return res.json({ ok: true, service: 'WatchOut ingest' });
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
