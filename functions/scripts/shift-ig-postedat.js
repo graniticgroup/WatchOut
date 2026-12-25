@@ -14,7 +14,7 @@ const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:0
   const docs = []; let lastId = null;
   for (;;) {
     const base = db.collection('listings').orderBy('__name__');
-    const q = (lastId ? base.startAfter(lastId) : base.startAt('instagram')).endBefore('instagrao').limit(500);
+    const q = (lastId ? base.startAfter(lastId) : base.startAt('instagram')).endBefore('instagrao').limit(1000).select('createdAt', 'postedAt', 'referenceMonth', 'model', 'postedAtShiftH');
     const s = await q.get(); if (!s.size) break;
     const nextId = s.docs[s.docs.length - 1].id; if (nextId === lastId) break;
     docs.push(...s.docs); lastId = nextId; console.log(`read ${docs.length} (last ${lastId.slice(0, 30)})`);
