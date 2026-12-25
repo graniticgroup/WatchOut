@@ -81,7 +81,7 @@ async function loadModel(id) {
     if (mi < 0 || x.duplicateOf || !x.priceHKD || !x.market) continue;
     const ci = Math.max(0, CONDS.indexOf(x.condition === '二手' ? '其他二手' : x.condition));
     DATA.push({ m: id, mk: x.market, yr: x.productionYear || null, ci, ai: accIdx(x.accessories), cur: x.currency, amt: x.listingPrice,
-      hkd: x.priceHKD, month: x.referenceMonth, mi, inf: x.currencySource !== 'text', jy: (Math.random() - .5) * .5 });
+      hkd: x.priceHKD, month: x.referenceMonth, mi, inf: x.currencySource !== 'text', jy: (Math.random() - .5) * .5, added: hkDate(x.createdAt) });
   }
   loaded.add(id);
   const m = MODELS.find(x => x.id === id), ys = DATA.filter(d => d.m === id && d.yr).map(d => d.yr);
@@ -173,7 +173,7 @@ function model() {
     if (ret) ds.push({ type: 'line', data: [{ x: x0 - .5, y: ret }, { x: 11.5, y: ret }], borderColor: ink, borderDash: [6, 5], borderWidth: 1.5, pointRadius: 0, order: 3 });
     const opt = { responsive: true, maintainAspectRatio: false, animation: matchMedia('(prefers-reduced-motion:reduce)').matches ? false : { duration: 300 },
       plugins: { legend: { display: false }, tooltip: { filter: t => t.datasetIndex < 2, displayColors: false, padding: 10, bodyFont: { size: 14, family: '"Noto Sans TC", system-ui, sans-serif' },
-        callbacks: { title: () => '', label: c => { if (c.datasetIndex === 1) return [`${MONTHS[c.raw.x]} 中位數：${fmt(c.raw.y)}`, `${c.raw.n} 個叫價`]; const o = c.raw.o; return [`價錢：${fmt(c.raw.y)}`, `製造年份：${o.yr || '未註明'}`, `狀態：${CONDS[o.ci]}`, `配件：${ACCS[o.ai]}`]; } } } },
+        callbacks: { title: () => '', label: c => { if (c.datasetIndex === 1) return [`${MONTHS[c.raw.x]} 中位數：${fmt(c.raw.y)}`, `${c.raw.n} 個叫價`]; const o = c.raw.o; return [`價錢：${fmt(c.raw.y)}`, `製造年份：${o.yr || '未註明'}`, `狀態：${CONDS[o.ci]}`, `配件：${ACCS[o.ai]}`, ...(o.added ? [`新增日期：${o.added}`] : [])]; } } } },
       scales: { x: { type: 'linear', min: x0 - .5, max: 11.5, afterBuildTicks: ax => { ax.ticks = MONTHS.map((_, j) => ({ value: j })).filter(t => t.value >= x0); }, title: { display: true, text: '參考月份', color: mute }, ticks: { color: mute, callback: v => MONTHS[v] || '', maxRotation: 0, autoSkip: true }, grid: { color: line } },
         y: { type: 'linear', suggestedMin: ymin, suggestedMax: ymax, title: { display: true, text: '叫價 (' + st.cur + ')', color: mute }, ticks: { color: mute, callback: v => short(v), maxTicksLimit: 7 }, grid: { color: line } } } };
     const box = $('cv' + i).parentNode; box.querySelector('p')?.remove();
@@ -184,11 +184,13 @@ function model() {
   });
   table();
 }
+// Firestore Timestamp -> date the listing was added, in Hong Kong time (YYYY-MM-DD)
+function hkDate(t) { const ms = t && (t.toMillis ? t.toMillis() : t.seconds * 1000); return ms ? new Date(ms + 8 * 3600e3).toISOString().slice(0, 10) : ''; }
 function table() {
   const m = MODELS.find(x => x.id === st.model);
-  const all = DATA.filter(x => x.mk === st.mk && x.m === m.id && (x.ci === 0 || st.cond.has(x.ci)) && st.acc.has(x.ai)).sort((a, b) => b.mi - a.mi || b.hkd - a.hkd);
+  const all = DATA.filter(x => x.mk === st.mk && x.m === m.id && (x.ci === 0 || st.cond.has(x.ci)) && st.acc.has(x.ai)).sort((a, b) => b.mi - a.mi || String(b.added || '').localeCompare(String(a.added || '')) || b.hkd - a.hkd);
   $('lcount').textContent = `共 ${all.length} 個叫價（已剔除重覆帖文）`;
-  $('tb').innerHTML = all.slice(0, st.show).map(x => `<tr><td>${esc(x.month)}</td><td>${esc(x.yr || '—')}</td><td>${CONDS[x.ci]}</td><td>${ACCS[x.ai]}</td><td class="n">${retH(m) ? fmt(val(retH(m))) : '—'}</td><td class="n">${fmt(val(x.hkd))}</td><td>${x.cur !== st.cur ? `<span class="tag fx">原價 ${x.cur === 'HKD' ? 'HK$' : 'NT$'}${Number(x.amt).toLocaleString()}</span>` : ''}${x.inf ? '<span class="tag">貨幣推斷</span>' : ''}</td></tr>`).join('');
+  $('tb').innerHTML = all.slice(0, st.show).map(x => `<tr><td>${esc(x.month)}</td><td>${esc(x.added || '—')}</td><td>${esc(x.yr || '—')}</td><td>${CONDS[x.ci]}</td><td>${ACCS[x.ai]}</td><td class="n">${retH(m) ? fmt(val(retH(m))) : '—'}</td><td class="n">${fmt(val(x.hkd))}</td><td>${x.cur !== st.cur ? `<span class="tag fx">原價 ${x.cur === 'HKD' ? 'HK$' : 'NT$'}${Number(x.amt).toLocaleString()}</span>` : ''}${x.inf ? '<span class="tag">貨幣推斷</span>' : ''}</td></tr>`).join('');
   $('more').hidden = all.length <= st.show;
 }
 
