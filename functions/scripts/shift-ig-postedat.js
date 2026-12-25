@@ -11,12 +11,13 @@ const apply = process.argv.includes('--apply');
 const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:00Z'), SHIFT = 16 * 3600e3;
 (async () => {
   // Instagram listing ids start with "instagram": read them in pages of 500 by id, keep those uploaded on 2026-12-17 HK time.
-  const docs = []; let last = null;
+  const docs = []; let lastId = null;
   for (;;) {
-    let q = db.collection('listings').orderBy('__name__').startAt('instagram').endBefore('instagrao').limit(500);
-    if (last) q = q.startAfter(last);
+    const base = db.collection('listings').orderBy('__name__');
+    const q = (lastId ? base.startAfter(lastId) : base.startAt('instagram')).endBefore('instagrao').limit(500);
     const s = await q.get(); if (!s.size) break;
-    docs.push(...s.docs); last = s.docs[s.docs.length - 1]; process.stdout.write(`read ${docs.length}\r`);
+    const nextId = s.docs[s.docs.length - 1].id; if (nextId === lastId) break;
+    docs.push(...s.docs); lastId = nextId; console.log(`read ${docs.length} (last ${lastId.slice(0, 30)})`);
   }
   const inDay = d => { const c = d.data().createdAt; const t = c && c.toDate ? c.toDate() : null; return t && t >= FROM && t < TO; };
   const rows = docs.filter(d => inDay(d) && !d.data().postedAtShiftH);
