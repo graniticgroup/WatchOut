@@ -27,7 +27,7 @@ const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:0
     upd.push([d.ref, { postedAt: t.toISOString(), referenceMonth: rm, postedAtShiftH: 16 }]);
   }
   console.log(`instagram listings from 2026-12-17: ${rows.length} to shift; reference month changes for ${monthChanged} (models ${models.size})`);
-  if (!apply) { console.log('DRY_RUN_DONE'); return; }
+  if (!apply) { console.log('DRY_RUN_DONE'); process.exit(0); }
   for (let i = 0; i < upd.length; i += 400) { const b = db.batch(); for (const [r, u] of upd.slice(i, i + 400)) b.update(r, u); await b.commit(); }
   const since = P.monthsAgo(2), since12 = P.monthsAgo(11);
   for (const id of models) {
@@ -41,4 +41,5 @@ const FROM = new Date('2026-12-16T16:00:00Z'), TO = new Date('2026-12-17T16:00:0
     const m = db.doc(`models/${id}`); if ((await m.get()).exists) await m.set({ stats, statsAt: FieldValue.serverTimestamp() }, { merge: true });
   }
   console.log(`SHIFT_DONE: ${upd.length} listings, ${models.size} models refreshed`);
+  process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

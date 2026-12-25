@@ -72,7 +72,7 @@ async function refresh(id) {
   console.log(JSON.stringify(tally, null, 1));
   console.log(`new models needed: ${newModels.size} ${[...newModels.keys()].slice(0, 30).join(' ')}`);
   console.log(`not found (${notFound.length}): ${notFound.slice(0, 15).join(' ')}`);
-  if (!apply) { console.log('DRY_RUN_DONE'); return; }
+  if (!apply) { console.log('DRY_RUN_DONE'); process.exit(0); }
   for (const [id, brand] of newModels) {
     const fam = brand === 'Rolex' ? P.rolexFamily(id) : null;
     await db.doc(`models/${id}`).set({ brand, name: fam || id, ref: id, aliases: [], nameZh: '', retailHKD: 0, retailTWD: 0, photoChecked: true, createdAt: FieldValue.serverTimestamp() }, { merge: true });
@@ -82,6 +82,7 @@ async function refresh(id) {
     else await w[1].update(w[2]);
   }
   for (const [id, name] of Object.entries(MODEL_NAMES)) if (models.has(id)) await db.doc(`models/${id}`).update({ name });
-  for (const id of touched) await refresh(id);
+  let k = 0; for (const id of touched) { await refresh(id); if (++k % 10 === 0) console.log(`refreshed ${k}/${touched.size}`); }
   console.log(`APPLY_DONE: ${writes.length} writes, ${newModels.size} models created, ${touched.size} models refreshed`);
+  process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
